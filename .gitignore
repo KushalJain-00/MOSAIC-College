@@ -1,0 +1,12 @@
+.venv/
+/.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+node_modules/
+apps/web/dist/
+data/runtime/
+data/historical/*
+!data/historical/README.md
+.taste-skill/
