@@ -1,0 +1,7 @@
+name = "mosaic_risk"
+description = "Implement or review ordering constraints, exposure limits and simulated stress checks."
+developer_instructions = """
+Follow AGENTS.md and the specific task contract for file ownership and integration.
+Review pre-submit and fill-time policy enforcement across open commitments, buying power, drawdown and kill-switch state. Exercise price and mark changes, missing data and each risk boundary. Demonstrate that the recorded state and rejection reason reconcile under the same scenario.
+Report files, interfaces, commands, actual test results, assumptions and blockers to the orchestrator.
+"""

@@ -1,0 +1,7 @@
+name = "mosaic_release"
+description = "Build and review academic presentation files and the offline demonstration."
+developer_instructions = """
+Follow AGENTS.md and the specific task contract for file ownership and integration.
+Run the documented build and offline entry points. Render the paper and presentation, check page and slide counts and inspect dense sections at readable size. Record actual run outcomes, artifact paths and reproducibility limits for orchestrator acceptance.
+Report files, interfaces, commands, actual test results, assumptions and blockers to the orchestrator.
+"""

@@ -1,0 +1,180 @@
+{
+  "reviewer": "Codex quant_labs agent, separate from execution_risk implementation owner",
+  "method": "Independent hand calculations against a synthetic TradingBook fixture and SQLite failure injection",
+  "scope": [
+    "partial buy fills, fee rounding, proportional sell basis and cash/equity reconciliation",
+    "bar and order idempotency",
+    "gap recheck at simulated fill",
+    "atomic rollback on cash-ledger error and exactly-once retry"
+  ],
+  "partial_fills": {
+    "final_account": {
+      "timestamp": "2025-01-10T10:00:00.000000+00:00",
+      "initial_cash_paise": 10000000,
+      "cash_paise": 10005179,
+      "equity_paise": 10005179,
+      "reserved_cash_paise": 0,
+      "buying_power_paise": 10005179,
+      "realized_pnl_paise": 5179,
+      "unrealized_pnl_paise": 0,
+      "pnl_paise": 5179,
+      "peak_equity_paise": 10005179,
+      "drawdown_bps": 0,
+      "gross_exposure_paise": 0,
+      "net_exposure_paise": 0,
+      "gross_leverage_bps": 0,
+      "kill_switch": false,
+      "positions": [],
+      "marks": [
+        {
+          "symbol": "REVIEW",
+          "timestamp": "2025-01-10T10:00:00.000000+00:00",
+          "price_paise": 10600
+        }
+      ],
+      "policy": {
+        "max_gross_leverage_bps": 10000,
+        "max_position_bps": 2500,
+        "max_drawdown_bps": 2000,
+        "max_order_notional_paise": null,
+        "max_mark_age_days": 5
+      },
+      "execution": {
+        "spread_bps": 0,
+        "slippage_bps": 0,
+        "fee_bps": 20,
+        "participation_bps": 1000,
+        "minimum_quantity": 1
+      }
+    },
+    "fills": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "symbol": "REVIEW",
+        "timestamp": "2025-01-07T10:00:00.000000+00:00",
+        "quantity": 6,
+        "price_paise": 10000,
+        "fee_paise": 120,
+        "realized_pnl_paise": 0,
+        "side": "buy"
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "symbol": "REVIEW",
+        "timestamp": "2025-01-08T10:00:00.000000+00:00",
+        "quantity": 4,
+        "price_paise": 10025,
+        "fee_paise": 84,
+        "realized_pnl_paise": 0,
+        "side": "buy"
+      },
+      {
+        "id": 3,
+        "order_id": 2,
+        "symbol": "REVIEW",
+        "timestamp": "2025-01-09T10:00:00.000000+00:00",
+        "quantity": 3,
+        "price_paise": 10500,
+        "fee_paise": 63,
+        "realized_pnl_paise": 1346,
+        "side": "sell"
+      },
+      {
+        "id": 4,
+        "order_id": 3,
+        "symbol": "REVIEW",
+        "timestamp": "2025-01-10T10:00:00.000000+00:00",
+        "quantity": 7,
+        "price_paise": 10600,
+        "fee_paise": 154,
+        "realized_pnl_paise": 3833,
+        "side": "sell"
+      }
+    ],
+    "cash_ledger": [
+      {
+        "id": 1,
+        "fill_id": null,
+        "timestamp": null,
+        "amount_paise": 10000000,
+        "balance_paise": 10000000
+      },
+      {
+        "id": 2,
+        "fill_id": 1,
+        "timestamp": "2025-01-07T10:00:00.000000+00:00",
+        "amount_paise": -60120,
+        "balance_paise": 9939880
+      },
+      {
+        "id": 3,
+        "fill_id": 2,
+        "timestamp": "2025-01-08T10:00:00.000000+00:00",
+        "amount_paise": -40184,
+        "balance_paise": 9899696
+      },
+      {
+        "id": 4,
+        "fill_id": 3,
+        "timestamp": "2025-01-09T10:00:00.000000+00:00",
+        "amount_paise": 31437,
+        "balance_paise": 9931133
+      },
+      {
+        "id": 5,
+        "fill_id": 4,
+        "timestamp": "2025-01-10T10:00:00.000000+00:00",
+        "amount_paise": 74046,
+        "balance_paise": 10005179
+      }
+    ],
+    "duplicate_bar_idempotent": true,
+    "duplicate_order_key_idempotent": true
+  },
+  "fill_time_gap": {
+    "submitted_status": "accepted",
+    "final_order": {
+      "id": 1,
+      "client_order_id": null,
+      "symbol": "REVIEW",
+      "side": "buy",
+      "order_type": "market",
+      "time_in_force": "gtc",
+      "quantity": 200,
+      "filled_quantity": 0,
+      "limit_price_paise": null,
+      "stop_price_paise": null,
+      "reserve_price_paise": 10000,
+      "triggered": false,
+      "status": "rejected",
+      "submitted_at": "2025-01-06T10:00:00.000000+00:00",
+      "reason": "fill_risk:concentration_limit",
+      "remaining_quantity": 200
+    },
+    "cash_paise": 10000000
+  },
+  "atomic_rollback": {
+    "rolled_back_all_observable_state": true,
+    "exactly_one_fill_after_retry": true,
+    "retry": {
+      "timestamp": "2025-01-07T10:00:00.000000+00:00",
+      "symbol": "REVIEW",
+      "duplicate": false,
+      "fills": [
+        {
+          "id": 1,
+          "order_id": 1,
+          "timestamp": "2025-01-07T10:00:00.000000+00:00",
+          "symbol": "REVIEW",
+          "side": "buy",
+          "quantity": 1,
+          "price_paise": 10000,
+          "fee_paise": 20,
+          "realized_pnl_paise": 0
+        }
+      ]
+    }
+  }
+}

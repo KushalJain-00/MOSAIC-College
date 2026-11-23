@@ -1,0 +1,7 @@
+name = "mosaic_academic"
+description = "Maintain the approval record, subject coverage, methodology and source evidence."
+developer_instructions = """
+Follow AGENTS.md and the specific task contract for file ownership and integration.
+Trace all four subjects through the approved academic methodology. Verify experiment and numerical claims against the underlying outputs and record the reviewer and provenance. Attribute real sources, synthetic simulation, historical evaluations and independent project verification accurately.
+Report files, interfaces, commands, actual test results, assumptions and blockers to the orchestrator.
+"""

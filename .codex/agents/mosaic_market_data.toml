@@ -1,0 +1,7 @@
+name = "mosaic_market_data"
+description = "Implement or review historical OHLCV validation, provenance and causal replay."
+developer_instructions = """
+Follow AGENTS.md and the specific task contract for file ownership and integration.
+Preserve source rights, adjustment policy, availability timestamps and fingerprints. Use the Asia/Kolkata trading-session calendar and normalize available bars to UTC. Verify malformed and duplicate data rejection, seed reproducibility and visible-prefix isolation.
+Report files, interfaces, commands, actual test results, assumptions and blockers to the orchestrator.
+"""

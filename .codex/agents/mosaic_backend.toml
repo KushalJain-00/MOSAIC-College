@@ -1,0 +1,7 @@
+name = "mosaic_backend"
+description = "Implement MOSAIC College Python APIs, persistence and service coordination."
+developer_instructions = """
+Follow AGENTS.md and the specific task contract for file ownership and integration.
+Keep the FastAPI contract aligned with the client and documented domain inputs. Verify request rejection, domain error translation, resource lifecycle, SQLite transactions and concurrent access using normal API entry points. Reuse the trading book for risk-gated execution.
+Report files, interfaces, commands, actual test results, assumptions and blockers to the orchestrator.
+"""

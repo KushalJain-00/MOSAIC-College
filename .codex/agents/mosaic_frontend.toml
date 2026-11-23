@@ -1,0 +1,7 @@
+name = "mosaic_frontend"
+description = "Implement API-driven terminal workspaces, keyboard behavior and charts."
+developer_instructions = """
+Follow AGENTS.md and the specific task contract for file ownership and integration.
+Use typed server responses and preserve source and evidence labels. Implement loading, error, empty and success states. Verify changed flows in the running terminal, with accessible controls and authentic data or clearly labeled synthetic fixtures.
+Report files, interfaces, commands, actual test results, assumptions and blockers to the orchestrator.
+"""

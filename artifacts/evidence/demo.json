@@ -1,0 +1,5470 @@
+{
+  "schema": "mosaic-demo/1",
+  "dataset": {
+    "symbol": "MOS-50",
+    "count": 320,
+    "start": "2020-01-01T10:00:00+00:00",
+    "end": "2021-03-23T10:00:00+00:00",
+    "currency": "INR",
+    "timeframe": "1d",
+    "kind": "synthetic",
+    "label": "MOSAIC seeded market generator",
+    "version": "1",
+    "sha256": "6369a32fb810adf759aa6fd9fe72d9eb717cca79947a695a737b6df3ab0b87aa",
+    "metadata": {
+      "seed": 42,
+      "parameters": {
+        "periods": 320,
+        "scenario": "mixed",
+        "correlation": 0.5,
+        "initial_price": 100
+      },
+      "calendar": "Illustrative Monday\u2013Friday sessions, independent of exchange holidays",
+      "tradeability": "Fictional instruments and simulated candles"
+    }
+  },
+  "checks": {
+    "starting_capital_is_one_crore": true,
+    "order_accepted_once": true,
+    "visible_prefix_reveals_one_bar": true,
+    "manual_fill_matches_order": true,
+    "cash_ledger_reconciles": true,
+    "equity_reconciles": true,
+    "stress_prices_apply": true,
+    "kill_switch_cancels_and_blocks": true,
+    "strategy_waits_for_next_bar": true,
+    "compares_aligned_holdout_returns": true,
+    "option_price_matches_reference": true,
+    "expected_shortfall_exceeds_var": true
+  },
+  "environment": {
+    "python": "3.14.10",
+    "numpy": "2.5.5",
+    "fastapi": "0.111.0",
+    "httpx": "0.27.0"
+  },
+  "manual_execution": {
+    "order": {
+      "id": 1,
+      "client_order_id": "demo-first-buy",
+      "symbol": "MOS-50",
+      "side": "buy",
+      "order_type": "market",
+      "time_in_force": "gtc",
+      "quantity": 25,
+      "filled_quantity": 0,
+      "limit_price_paise": null,
+      "stop_price_paise": null,
+      "reserve_price_paise": 11351,
+      "triggered": false,
+      "status": "accepted",
+      "submitted_at": "2020-03-30T10:00:00.000000+00:00",
+      "reason": null,
+      "remaining_quantity": 25
+    },
+    "fill": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-03-31T10:00:00.000000+00:00",
+        "quantity": 25,
+        "price_paise": 11336,
+        "fee_paise": 150,
+        "realized_pnl_paise": 0,
+        "side": "buy"
+      }
+    ],
+    "journal": {
+      "account": {
+        "timestamp": "2020-03-31T10:00:00.000000+00:00",
+        "initial_cash_paise": 1000000000,
+        "cash_paise": 999716450,
+        "equity_paise": 1000005625,
+        "reserved_cash_paise": 0,
+        "buying_power_paise": 999716450,
+        "realized_pnl_paise": 0,
+        "unrealized_pnl_paise": 5625,
+        "pnl_paise": 5625,
+        "peak_equity_paise": 1000005625,
+        "drawdown_bps": 0,
+        "gross_exposure_paise": 289175,
+        "net_exposure_paise": 289175,
+        "gross_leverage_bps": 3,
+        "kill_switch": true,
+        "positions": [
+          {
+            "symbol": "MOS-50",
+            "quantity": 25,
+            "cost_paise": 283550,
+            "mark_price_paise": 11567,
+            "market_value_paise": 289175,
+            "unrealized_pnl_paise": 5625,
+            "weight_bps": 3
+          }
+        ],
+        "marks": [
+          {
+            "symbol": "MOS-50",
+            "timestamp": "2020-03-31T10:00:00.000000+00:00",
+            "price_paise": 11567
+          }
+        ],
+        "policy": {
+          "max_gross_leverage_bps": 10000,
+          "max_position_bps": 2500,
+          "max_drawdown_bps": 2000,
+          "max_order_notional_paise": null,
+          "max_mark_age_days": 5
+        },
+        "execution": {
+          "spread_bps": 4,
+          "slippage_bps": 2,
+          "fee_bps": 5,
+          "participation_bps": 1000,
+          "minimum_quantity": 1
+        }
+      },
+      "orders": [
+        {
+          "id": 1,
+          "client_order_id": "demo-first-buy",
+          "symbol": "MOS-50",
+          "side": "buy",
+          "order_type": "market",
+          "time_in_force": "gtc",
+          "quantity": 25,
+          "filled_quantity": 25,
+          "limit_price_paise": null,
+          "stop_price_paise": null,
+          "reserve_price_paise": 11351,
+          "triggered": false,
+          "status": "filled",
+          "submitted_at": "2020-03-30T10:00:00.000000+00:00",
+          "reason": null,
+          "remaining_quantity": 0
+        },
+        {
+          "id": 2,
+          "client_order_id": null,
+          "symbol": "MOS-50",
+          "side": "buy",
+          "order_type": "market",
+          "time_in_force": "gtc",
+          "quantity": 1,
+          "filled_quantity": 0,
+          "limit_price_paise": null,
+          "stop_price_paise": null,
+          "reserve_price_paise": 11572,
+          "triggered": false,
+          "status": "cancelled",
+          "submitted_at": "2020-03-31T10:00:00.000000+00:00",
+          "reason": "kill_switch",
+          "remaining_quantity": 1
+        },
+        {
+          "id": 3,
+          "client_order_id": null,
+          "symbol": "MOS-50",
+          "side": "buy",
+          "order_type": "market",
+          "time_in_force": "gtc",
+          "quantity": 1,
+          "filled_quantity": 0,
+          "limit_price_paise": null,
+          "stop_price_paise": null,
+          "reserve_price_paise": 11572,
+          "triggered": false,
+          "status": "rejected",
+          "submitted_at": "2020-03-31T10:00:00.000000+00:00",
+          "reason": "kill_switch",
+          "remaining_quantity": 1
+        }
+      ],
+      "fills": [
+        {
+          "id": 1,
+          "order_id": 1,
+          "symbol": "MOS-50",
+          "timestamp": "2020-03-31T10:00:00.000000+00:00",
+          "quantity": 25,
+          "price_paise": 11336,
+          "fee_paise": 150,
+          "realized_pnl_paise": 0,
+          "side": "buy"
+        }
+      ],
+      "ledger": [
+        {
+          "id": 1,
+          "fill_id": null,
+          "timestamp": null,
+          "amount_paise": 1000000000,
+          "balance_paise": 1000000000
+        },
+        {
+          "id": 2,
+          "fill_id": 1,
+          "timestamp": "2020-03-31T10:00:00.000000+00:00",
+          "amount_paise": -283550,
+          "balance_paise": 999716450
+        }
+      ],
+      "events": [
+        {
+          "id": 1,
+          "timestamp": null,
+          "order_id": null,
+          "kind": "account_opened",
+          "detail": {
+            "initial_cash_paise": 1000000000
+          }
+        },
+        {
+          "id": 2,
+          "timestamp": "2020-03-30T10:00:00.000000+00:00",
+          "order_id": 1,
+          "kind": "order_submitted",
+          "detail": {
+            "quantity": 25,
+            "side": "buy",
+            "symbol": "MOS-50"
+          }
+        },
+        {
+          "id": 3,
+          "timestamp": "2020-03-30T10:00:00.000000+00:00",
+          "order_id": 1,
+          "kind": "order_accepted",
+          "detail": {}
+        },
+        {
+          "id": 4,
+          "timestamp": "2020-03-31T10:00:00.000000+00:00",
+          "order_id": 1,
+          "kind": "order_filled",
+          "detail": {
+            "fill_id": 1,
+            "price_paise": 11336,
+            "quantity": 25
+          }
+        },
+        {
+          "id": 5,
+          "timestamp": "2020-03-31T10:00:00.000000+00:00",
+          "order_id": 2,
+          "kind": "order_submitted",
+          "detail": {
+            "quantity": 1,
+            "side": "buy",
+            "symbol": "MOS-50"
+          }
+        },
+        {
+          "id": 6,
+          "timestamp": "2020-03-31T10:00:00.000000+00:00",
+          "order_id": 2,
+          "kind": "order_accepted",
+          "detail": {}
+        },
+        {
+          "id": 7,
+          "timestamp": "2020-03-31T10:00:00.000000+00:00",
+          "order_id": null,
+          "kind": "kill_switch_enabled",
+          "detail": {
+            "reason": "operator"
+          }
+        },
+        {
+          "id": 8,
+          "timestamp": "2020-03-31T10:00:00.000000+00:00",
+          "order_id": 2,
+          "kind": "order_cancelled",
+          "detail": {
+            "reason": "kill_switch"
+          }
+        },
+        {
+          "id": 9,
+          "timestamp": "2020-03-31T10:00:00.000000+00:00",
+          "order_id": 3,
+          "kind": "order_submitted",
+          "detail": {
+            "quantity": 1,
+            "side": "buy",
+            "symbol": "MOS-50"
+          }
+        },
+        {
+          "id": 10,
+          "timestamp": "2020-03-31T10:00:00.000000+00:00",
+          "order_id": 3,
+          "kind": "order_rejected",
+          "detail": {
+            "reason": "kill_switch"
+          }
+        }
+      ]
+    },
+    "stress": {
+      "source_kind": "synthetic",
+      "shock_pct": -15.0,
+      "equity_before_paise": 1000005625,
+      "equity_after_paise": 999962249,
+      "loss_paise": 43376,
+      "drawdown_bps": 0,
+      "drawdown_limit_breached": false
+    }
+  },
+  "strategy_execution": {
+    "orders": [
+      {
+        "id": 1,
+        "client_order_id": "strategy-65",
+        "symbol": "MOS-50",
+        "side": "buy",
+        "order_type": "market",
+        "time_in_force": "gtc",
+        "quantity": 25,
+        "filled_quantity": 25,
+        "limit_price_paise": null,
+        "stop_price_paise": null,
+        "reserve_price_paise": 11572,
+        "triggered": false,
+        "status": "filled",
+        "submitted_at": "2020-03-31T10:00:00.000000+00:00",
+        "reason": null,
+        "remaining_quantity": 0
+      }
+    ],
+    "fills": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-04-01T10:00:00.000000+00:00",
+        "quantity": 25,
+        "price_paise": 11589,
+        "fee_paise": 150,
+        "realized_pnl_paise": 0,
+        "side": "buy"
+      }
+    ]
+  },
+  "backtest": {
+    "run_id": "00264fee95a74fd19bdf72d082d720f5",
+    "kind": "backtest",
+    "evidence": "synthetic",
+    "model_version": "1",
+    "dataset": {
+      "symbol": "MOS-50",
+      "count": 320,
+      "start": "2020-01-01T10:00:00+00:00",
+      "end": "2021-03-23T10:00:00+00:00",
+      "currency": "INR",
+      "timeframe": "1d",
+      "kind": "synthetic",
+      "label": "MOSAIC seeded market generator",
+      "version": "1",
+      "sha256": "6369a32fb810adf759aa6fd9fe72d9eb717cca79947a695a737b6df3ab0b87aa",
+      "metadata": {
+        "seed": 42,
+        "parameters": {
+          "periods": 320,
+          "scenario": "mixed",
+          "correlation": 0.5,
+          "initial_price": 100
+        },
+        "calendar": "Illustrative Monday\u2013Friday sessions, independent of exchange holidays",
+        "tradeability": "Fictional instruments and simulated candles"
+      }
+    },
+    "strategy": "moving_average",
+    "benchmark": "buy_and_hold",
+    "initial_cash_paise": 1000000000,
+    "parameters": {
+      "fast": 10,
+      "slow": 30,
+      "threshold": 0.02,
+      "volatility_target": 0.15,
+      "train_fraction": 0.6,
+      "validation_fraction": 0.2,
+      "target_buffer_bps": 9800,
+      "risk": {
+        "max_gross_leverage_bps": 10000,
+        "max_position_bps": 2500,
+        "max_drawdown_bps": 2000,
+        "max_order_notional_paise": null,
+        "max_mark_age_days": 5
+      },
+      "execution": {
+        "spread_bps": 4,
+        "slippage_bps": 2,
+        "fee_bps": 5,
+        "participation_bps": 1000,
+        "minimum_quantity": 1
+      }
+    },
+    "segments": {
+      "train": {
+        "start": "2020-01-01T10:00:00.000000+00:00",
+        "end": "2020-09-24T10:00:00.000000+00:00",
+        "curve": [
+          {
+            "timestamp": "2020-01-01T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1000000000,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-02T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 999813247,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-03T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1000002753,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-06T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1001470550,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-07T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1002935090,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-08T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1001909912,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-09T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1006010624,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-10T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1004863401,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-13T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1005131900,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-14T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1006449986,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-15T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1006401168,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-16T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1009281430,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-17T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1008280661,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-20T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1009867246,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-21T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1010135745,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-22T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1007035802,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-23T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1008866477,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-24T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1009110567,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-27T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1008280661,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-28T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1007719254,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-29T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1007816890,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-30T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1003423270,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-01-31T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1002837454,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-03T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1004619311,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-04T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1007475164,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-05T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1009354657,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-06T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1010648334,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-07T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1011282968,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-10T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1011649103,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-11T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1009720792,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-12T10:00:00.000000+00:00",
+            "equity_paise": 1000508923,
+            "benchmark_equity_paise": 1012869553,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-13T10:00:00.000000+00:00",
+            "equity_paise": 999977721,
+            "benchmark_equity_paise": 1011942011,
+            "drawdown_bps": 5
+          },
+          {
+            "timestamp": "2020-02-14T10:00:00.000000+00:00",
+            "equity_paise": 996857202,
+            "benchmark_equity_paise": 1008500342,
+            "drawdown_bps": 36
+          },
+          {
+            "timestamp": "2020-02-17T10:00:00.000000+00:00",
+            "equity_paise": 997200152,
+            "benchmark_equity_paise": 1008939704,
+            "drawdown_bps": 33
+          },
+          {
+            "timestamp": "2020-02-18T10:00:00.000000+00:00",
+            "equity_paise": 996142517,
+            "benchmark_equity_paise": 1007841299,
+            "drawdown_bps": 43
+          },
+          {
+            "timestamp": "2020-02-19T10:00:00.000000+00:00",
+            "equity_paise": 997529194,
+            "benchmark_equity_paise": 1009281430,
+            "drawdown_bps": 29
+          },
+          {
+            "timestamp": "2020-02-20T10:00:00.000000+00:00",
+            "equity_paise": 1000373057,
+            "benchmark_equity_paise": 1012234919,
+            "drawdown_bps": 1
+          },
+          {
+            "timestamp": "2020-02-21T10:00:00.000000+00:00",
+            "equity_paise": 1000349554,
+            "benchmark_equity_paise": 1012210510,
+            "drawdown_bps": 1
+          },
+          {
+            "timestamp": "2020-02-24T10:00:00.000000+00:00",
+            "equity_paise": 1002018267,
+            "benchmark_equity_paise": 1013943549,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-25T10:00:00.000000+00:00",
+            "equity_paise": 1001924255,
+            "benchmark_equity_paise": 1013845913,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-26T10:00:00.000000+00:00",
+            "equity_paise": 1002488327,
+            "benchmark_equity_paise": 1014431729,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-02-27T10:00:00.000000+00:00",
+            "equity_paise": 1001383686,
+            "benchmark_equity_paise": 1013284506,
+            "drawdown_bps": 11
+          },
+          {
+            "timestamp": "2020-02-28T10:00:00.000000+00:00",
+            "equity_paise": 1002394315,
+            "benchmark_equity_paise": 1014334093,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-02T10:00:00.000000+00:00",
+            "equity_paise": 1003992519,
+            "benchmark_equity_paise": 1015993905,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-03T10:00:00.000000+00:00",
+            "equity_paise": 1005943268,
+            "benchmark_equity_paise": 1018019852,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-04T10:00:00.000000+00:00",
+            "equity_paise": 1005731741,
+            "benchmark_equity_paise": 1017800171,
+            "drawdown_bps": 2
+          },
+          {
+            "timestamp": "2020-03-05T10:00:00.000000+00:00",
+            "equity_paise": 1005473208,
+            "benchmark_equity_paise": 1017531672,
+            "drawdown_bps": 4
+          },
+          {
+            "timestamp": "2020-03-06T10:00:00.000000+00:00",
+            "equity_paise": 1008693119,
+            "benchmark_equity_paise": 1020875705,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-09T10:00:00.000000+00:00",
+            "equity_paise": 1009656742,
+            "benchmark_equity_paise": 1021876474,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-10T10:00:00.000000+00:00",
+            "equity_paise": 1010220814,
+            "benchmark_equity_paise": 1022462290,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-11T10:00:00.000000+00:00",
+            "equity_paise": 1010479347,
+            "benchmark_equity_paise": 1022730789,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-12T10:00:00.000000+00:00",
+            "equity_paise": 1012641623,
+            "benchmark_equity_paise": 1024976417,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-13T10:00:00.000000+00:00",
+            "equity_paise": 1011419467,
+            "benchmark_equity_paise": 1023707149,
+            "drawdown_bps": 12
+          },
+          {
+            "timestamp": "2020-03-16T10:00:00.000000+00:00",
+            "equity_paise": 1018399858,
+            "benchmark_equity_paise": 1030956622,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-17T10:00:00.000000+00:00",
+            "equity_paise": 1013064677,
+            "benchmark_equity_paise": 1025415779,
+            "drawdown_bps": 52
+          },
+          {
+            "timestamp": "2020-03-18T10:00:00.000000+00:00",
+            "equity_paise": 1013652252,
+            "benchmark_equity_paise": 1026026004,
+            "drawdown_bps": 46
+          },
+          {
+            "timestamp": "2020-03-19T10:00:00.000000+00:00",
+            "equity_paise": 1015979049,
+            "benchmark_equity_paise": 1028442495,
+            "drawdown_bps": 23
+          },
+          {
+            "timestamp": "2020-03-20T10:00:00.000000+00:00",
+            "equity_paise": 1015885037,
+            "benchmark_equity_paise": 1028344859,
+            "drawdown_bps": 24
+          },
+          {
+            "timestamp": "2020-03-23T10:00:00.000000+00:00",
+            "equity_paise": 1017882792,
+            "benchmark_equity_paise": 1030419624,
+            "drawdown_bps": 5
+          },
+          {
+            "timestamp": "2020-03-24T10:00:00.000000+00:00",
+            "equity_paise": 1021149709,
+            "benchmark_equity_paise": 1033812475,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-25T10:00:00.000000+00:00",
+            "equity_paise": 1023288482,
+            "benchmark_equity_paise": 1036033694,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-26T10:00:00.000000+00:00",
+            "equity_paise": 1027260489,
+            "benchmark_equity_paise": 1040158815,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-03-27T10:00:00.000000+00:00",
+            "equity_paise": 1023782045,
+            "benchmark_equity_paise": 1036546283,
+            "drawdown_bps": 33
+          },
+          {
+            "timestamp": "2020-03-30T10:00:00.000000+00:00",
+            "equity_paise": 1019622014,
+            "benchmark_equity_paise": 1032225890,
+            "drawdown_bps": 74
+          },
+          {
+            "timestamp": "2020-03-31T10:00:00.000000+00:00",
+            "equity_paise": 1024816177,
+            "benchmark_equity_paise": 1037620279,
+            "drawdown_bps": 23
+          },
+          {
+            "timestamp": "2020-04-01T10:00:00.000000+00:00",
+            "equity_paise": 1022888931,
+            "benchmark_equity_paise": 1035618741,
+            "drawdown_bps": 42
+          },
+          {
+            "timestamp": "2020-04-02T10:00:00.000000+00:00",
+            "equity_paise": 1024745668,
+            "benchmark_equity_paise": 1037547052,
+            "drawdown_bps": 24
+          },
+          {
+            "timestamp": "2020-04-03T10:00:00.000000+00:00",
+            "equity_paise": 1026014830,
+            "benchmark_equity_paise": 1038865138,
+            "drawdown_bps": 12
+          },
+          {
+            "timestamp": "2020-04-06T10:00:00.000000+00:00",
+            "equity_paise": 1025215728,
+            "benchmark_equity_paise": 1038035232,
+            "drawdown_bps": 19
+          },
+          {
+            "timestamp": "2020-04-07T10:00:00.000000+00:00",
+            "equity_paise": 1027001956,
+            "benchmark_equity_paise": 1039890316,
+            "drawdown_bps": 2
+          },
+          {
+            "timestamp": "2020-04-08T10:00:00.000000+00:00",
+            "equity_paise": 1031420520,
+            "benchmark_equity_paise": 1044479208,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-04-09T10:00:00.000000+00:00",
+            "equity_paise": 1037554803,
+            "benchmark_equity_paise": 1050849957,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-04-10T10:00:00.000000+00:00",
+            "equity_paise": 1035839084,
+            "benchmark_equity_paise": 1049068100,
+            "drawdown_bps": 16
+          },
+          {
+            "timestamp": "2020-04-13T10:00:00.000000+00:00",
+            "equity_paise": 1034593425,
+            "benchmark_equity_paise": 1047774423,
+            "drawdown_bps": 28
+          },
+          {
+            "timestamp": "2020-04-14T10:00:00.000000+00:00",
+            "equity_paise": 1036591180,
+            "benchmark_equity_paise": 1049849188,
+            "drawdown_bps": 9
+          },
+          {
+            "timestamp": "2020-04-15T10:00:00.000000+00:00",
+            "equity_paise": 1035768575,
+            "benchmark_equity_paise": 1048994873,
+            "drawdown_bps": 17
+          },
+          {
+            "timestamp": "2020-04-16T10:00:00.000000+00:00",
+            "equity_paise": 1038212887,
+            "benchmark_equity_paise": 1051533409,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-04-17T10:00:00.000000+00:00",
+            "equity_paise": 1034710940,
+            "benchmark_equity_paise": 1047896468,
+            "drawdown_bps": 33
+          },
+          {
+            "timestamp": "2020-04-20T10:00:00.000000+00:00",
+            "equity_paise": 1030950460,
+            "benchmark_equity_paise": 1043991028,
+            "drawdown_bps": 69
+          },
+          {
+            "timestamp": "2020-04-21T10:00:00.000000+00:00",
+            "equity_paise": 1031890580,
+            "benchmark_equity_paise": 1044967388,
+            "drawdown_bps": 60
+          },
+          {
+            "timestamp": "2020-04-22T10:00:00.000000+00:00",
+            "equity_paise": 1031350011,
+            "benchmark_equity_paise": 1044405981,
+            "drawdown_bps": 66
+          },
+          {
+            "timestamp": "2020-04-23T10:00:00.000000+00:00",
+            "equity_paise": 1031467526,
+            "benchmark_equity_paise": 1044528026,
+            "drawdown_bps": 64
+          },
+          {
+            "timestamp": "2020-04-24T10:00:00.000000+00:00",
+            "equity_paise": 1029704801,
+            "benchmark_equity_paise": 1042697351,
+            "drawdown_bps": 81
+          },
+          {
+            "timestamp": "2020-04-27T10:00:00.000000+00:00",
+            "equity_paise": 1029046717,
+            "benchmark_equity_paise": 1042013899,
+            "drawdown_bps": 88
+          },
+          {
+            "timestamp": "2020-04-28T10:00:00.000000+00:00",
+            "equity_paise": 1025920818,
+            "benchmark_equity_paise": 1038767502,
+            "drawdown_bps": 118
+          },
+          {
+            "timestamp": "2020-04-29T10:00:00.000000+00:00",
+            "equity_paise": 1027801058,
+            "benchmark_equity_paise": 1040720222,
+            "drawdown_bps": 100
+          },
+          {
+            "timestamp": "2020-04-30T10:00:00.000000+00:00",
+            "equity_paise": 1029822316,
+            "benchmark_equity_paise": 1042819396,
+            "drawdown_bps": 80
+          },
+          {
+            "timestamp": "2020-05-01T10:00:00.000000+00:00",
+            "equity_paise": 1030033843,
+            "benchmark_equity_paise": 1043039077,
+            "drawdown_bps": 78
+          },
+          {
+            "timestamp": "2020-05-04T10:00:00.000000+00:00",
+            "equity_paise": 1032830700,
+            "benchmark_equity_paise": 1045943748,
+            "drawdown_bps": 51
+          },
+          {
+            "timestamp": "2020-05-05T10:00:00.000000+00:00",
+            "equity_paise": 1030950460,
+            "benchmark_equity_paise": 1043991028,
+            "drawdown_bps": 69
+          },
+          {
+            "timestamp": "2020-05-06T10:00:00.000000+00:00",
+            "equity_paise": 1034264383,
+            "benchmark_equity_paise": 1047432697,
+            "drawdown_bps": 38
+          },
+          {
+            "timestamp": "2020-05-07T10:00:00.000000+00:00",
+            "equity_paise": 1035698066,
+            "benchmark_equity_paise": 1048921646,
+            "drawdown_bps": 24
+          },
+          {
+            "timestamp": "2020-05-08T10:00:00.000000+00:00",
+            "equity_paise": 1035604054,
+            "benchmark_equity_paise": 1048824010,
+            "drawdown_bps": 25
+          },
+          {
+            "timestamp": "2020-05-11T10:00:00.000000+00:00",
+            "equity_paise": 1034757946,
+            "benchmark_equity_paise": 1047945286,
+            "drawdown_bps": 33
+          },
+          {
+            "timestamp": "2020-05-12T10:00:00.000000+00:00",
+            "equity_paise": 1035392527,
+            "benchmark_equity_paise": 1048604329,
+            "drawdown_bps": 27
+          },
+          {
+            "timestamp": "2020-05-13T10:00:00.000000+00:00",
+            "equity_paise": 1035110491,
+            "benchmark_equity_paise": 1048311421,
+            "drawdown_bps": 29
+          },
+          {
+            "timestamp": "2020-05-14T10:00:00.000000+00:00",
+            "equity_paise": 1036591180,
+            "benchmark_equity_paise": 1049849188,
+            "drawdown_bps": 15
+          },
+          {
+            "timestamp": "2020-05-15T10:00:00.000000+00:00",
+            "equity_paise": 1036520671,
+            "benchmark_equity_paise": 1049775961,
+            "drawdown_bps": 16
+          },
+          {
+            "timestamp": "2020-05-18T10:00:00.000000+00:00",
+            "equity_paise": 1038823965,
+            "benchmark_equity_paise": 1052168043,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-05-19T10:00:00.000000+00:00",
+            "equity_paise": 1038635941,
+            "benchmark_equity_paise": 1051972771,
+            "drawdown_bps": 1
+          },
+          {
+            "timestamp": "2020-05-20T10:00:00.000000+00:00",
+            "equity_paise": 1040516181,
+            "benchmark_equity_paise": 1053925491,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-05-21T10:00:00.000000+00:00",
+            "equity_paise": 1042725463,
+            "benchmark_equity_paise": 1056219937,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-05-22T10:00:00.000000+00:00",
+            "equity_paise": 1041127259,
+            "benchmark_equity_paise": 1054560125,
+            "drawdown_bps": 15
+          },
+          {
+            "timestamp": "2020-05-25T10:00:00.000000+00:00",
+            "equity_paise": 1037648815,
+            "benchmark_equity_paise": 1050947593,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-05-26T10:00:00.000000+00:00",
+            "equity_paise": 1037296270,
+            "benchmark_equity_paise": 1050581458,
+            "drawdown_bps": 52
+          },
+          {
+            "timestamp": "2020-05-27T10:00:00.000000+00:00",
+            "equity_paise": 1039106001,
+            "benchmark_equity_paise": 1052460951,
+            "drawdown_bps": 34
+          },
+          {
+            "timestamp": "2020-05-28T10:00:00.000000+00:00",
+            "equity_paise": 1040892229,
+            "benchmark_equity_paise": 1054316035,
+            "drawdown_bps": 17
+          },
+          {
+            "timestamp": "2020-05-29T10:00:00.000000+00:00",
+            "equity_paise": 1045522320,
+            "benchmark_equity_paise": 1059124608,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-06-01T10:00:00.000000+00:00",
+            "equity_paise": 1042372918,
+            "benchmark_equity_paise": 1055853802,
+            "drawdown_bps": 30
+          },
+          {
+            "timestamp": "2020-06-02T10:00:00.000000+00:00",
+            "equity_paise": 1044088637,
+            "benchmark_equity_paise": 1057635659,
+            "drawdown_bps": 13
+          },
+          {
+            "timestamp": "2020-06-03T10:00:00.000000+00:00",
+            "equity_paise": 1044182649,
+            "benchmark_equity_paise": 1057733295,
+            "drawdown_bps": 12
+          },
+          {
+            "timestamp": "2020-06-04T10:00:00.000000+00:00",
+            "equity_paise": 1044394176,
+            "benchmark_equity_paise": 1057952976,
+            "drawdown_bps": 10
+          },
+          {
+            "timestamp": "2020-06-05T10:00:00.000000+00:00",
+            "equity_paise": 1045005254,
+            "benchmark_equity_paise": 1058587610,
+            "drawdown_bps": 4
+          },
+          {
+            "timestamp": "2020-06-08T10:00:00.000000+00:00",
+            "equity_paise": 1043148517,
+            "benchmark_equity_paise": 1056659299,
+            "drawdown_bps": 22
+          },
+          {
+            "timestamp": "2020-06-09T10:00:00.000000+00:00",
+            "equity_paise": 1045757350,
+            "benchmark_equity_paise": 1059368698,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-06-10T10:00:00.000000+00:00",
+            "equity_paise": 1045005254,
+            "benchmark_equity_paise": 1058587610,
+            "drawdown_bps": 7
+          },
+          {
+            "timestamp": "2020-06-11T10:00:00.000000+00:00",
+            "equity_paise": 1045898368,
+            "benchmark_equity_paise": 1059515152,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-06-12T10:00:00.000000+00:00",
+            "equity_paise": 1048366183,
+            "benchmark_equity_paise": 1062078097,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-06-15T10:00:00.000000+00:00",
+            "equity_paise": 1046532949,
+            "benchmark_equity_paise": 1060174195,
+            "drawdown_bps": 17
+          },
+          {
+            "timestamp": "2020-06-16T10:00:00.000000+00:00",
+            "equity_paise": 1047731602,
+            "benchmark_equity_paise": 1061419054,
+            "drawdown_bps": 6
+          },
+          {
+            "timestamp": "2020-06-17T10:00:00.000000+00:00",
+            "equity_paise": 1047872620,
+            "benchmark_equity_paise": 1061565508,
+            "drawdown_bps": 4
+          },
+          {
+            "timestamp": "2020-06-18T10:00:00.000000+00:00",
+            "equity_paise": 1047308548,
+            "benchmark_equity_paise": 1060979692,
+            "drawdown_bps": 10
+          },
+          {
+            "timestamp": "2020-06-19T10:00:00.000000+00:00",
+            "equity_paise": 1047590584,
+            "benchmark_equity_paise": 1061272600,
+            "drawdown_bps": 7
+          },
+          {
+            "timestamp": "2020-06-22T10:00:00.000000+00:00",
+            "equity_paise": 1044676212,
+            "benchmark_equity_paise": 1058245884,
+            "drawdown_bps": 35
+          },
+          {
+            "timestamp": "2020-06-23T10:00:00.000000+00:00",
+            "equity_paise": 1043548068,
+            "benchmark_equity_paise": 1057074252,
+            "drawdown_bps": 45
+          },
+          {
+            "timestamp": "2020-06-24T10:00:00.000000+00:00",
+            "equity_paise": 1045475314,
+            "benchmark_equity_paise": 1059075790,
+            "drawdown_bps": 27
+          },
+          {
+            "timestamp": "2020-06-25T10:00:00.000000+00:00",
+            "equity_paise": 1050199417,
+            "benchmark_equity_paise": 1063981999,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-06-26T10:00:00.000000+00:00",
+            "equity_paise": 1049799866,
+            "benchmark_equity_paise": 1063567046,
+            "drawdown_bps": 3
+          },
+          {
+            "timestamp": "2020-06-29T10:00:00.000000+00:00",
+            "equity_paise": 1050363938,
+            "benchmark_equity_paise": 1064152862,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-06-30T10:00:00.000000+00:00",
+            "equity_paise": 1047966632,
+            "benchmark_equity_paise": 1061663144,
+            "drawdown_bps": 22
+          },
+          {
+            "timestamp": "2020-07-01T10:00:00.000000+00:00",
+            "equity_paise": 1050645974,
+            "benchmark_equity_paise": 1064445770,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-07-02T10:00:00.000000+00:00",
+            "equity_paise": 1050998519,
+            "benchmark_equity_paise": 1064811905,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-07-03T10:00:00.000000+00:00",
+            "equity_paise": 1054265436,
+            "benchmark_equity_paise": 1068204756,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-07-06T10:00:00.000000+00:00",
+            "equity_paise": 1053043280,
+            "benchmark_equity_paise": 1066935488,
+            "drawdown_bps": 11
+          },
+          {
+            "timestamp": "2020-07-07T10:00:00.000000+00:00",
+            "equity_paise": 1052056154,
+            "benchmark_equity_paise": 1065910310,
+            "drawdown_bps": 20
+          },
+          {
+            "timestamp": "2020-07-08T10:00:00.000000+00:00",
+            "equity_paise": 1055370077,
+            "benchmark_equity_paise": 1069351979,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-07-09T10:00:00.000000+00:00",
+            "equity_paise": 1058331455,
+            "benchmark_equity_paise": 1072427513,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-07-10T10:00:00.000000+00:00",
+            "equity_paise": 1061010797,
+            "benchmark_equity_paise": 1075210139,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-07-13T10:00:00.000000+00:00",
+            "equity_paise": 1059835647,
+            "benchmark_equity_paise": 1073989689,
+            "drawdown_bps": 11
+          },
+          {
+            "timestamp": "2020-07-14T10:00:00.000000+00:00",
+            "equity_paise": 1058731006,
+            "benchmark_equity_paise": 1072842466,
+            "drawdown_bps": 21
+          },
+          {
+            "timestamp": "2020-07-15T10:00:00.000000+00:00",
+            "equity_paise": 1057884898,
+            "benchmark_equity_paise": 1071963742,
+            "drawdown_bps": 29
+          },
+          {
+            "timestamp": "2020-07-16T10:00:00.000000+00:00",
+            "equity_paise": 1056286694,
+            "benchmark_equity_paise": 1070303930,
+            "drawdown_bps": 44
+          },
+          {
+            "timestamp": "2020-07-17T10:00:00.000000+00:00",
+            "equity_paise": 1056098670,
+            "benchmark_equity_paise": 1070108658,
+            "drawdown_bps": 46
+          },
+          {
+            "timestamp": "2020-07-20T10:00:00.000000+00:00",
+            "equity_paise": 1060564240,
+            "benchmark_equity_paise": 1074746368,
+            "drawdown_bps": 4
+          },
+          {
+            "timestamp": "2020-07-21T10:00:00.000000+00:00",
+            "equity_paise": 1059671126,
+            "benchmark_equity_paise": 1073818826,
+            "drawdown_bps": 12
+          },
+          {
+            "timestamp": "2020-07-22T10:00:00.000000+00:00",
+            "equity_paise": 1059130557,
+            "benchmark_equity_paise": 1073257419,
+            "drawdown_bps": 17
+          },
+          {
+            "timestamp": "2020-07-23T10:00:00.000000+00:00",
+            "equity_paise": 1058284449,
+            "benchmark_equity_paise": 1072378695,
+            "drawdown_bps": 25
+          },
+          {
+            "timestamp": "2020-07-24T10:00:00.000000+00:00",
+            "equity_paise": 1058707503,
+            "benchmark_equity_paise": 1072818057,
+            "drawdown_bps": 21
+          },
+          {
+            "timestamp": "2020-07-27T10:00:00.000000+00:00",
+            "equity_paise": 1057508850,
+            "benchmark_equity_paise": 1071573198,
+            "drawdown_bps": 33
+          },
+          {
+            "timestamp": "2020-07-28T10:00:00.000000+00:00",
+            "equity_paise": 1057226814,
+            "benchmark_equity_paise": 1071280290,
+            "drawdown_bps": 35
+          },
+          {
+            "timestamp": "2020-07-29T10:00:00.000000+00:00",
+            "equity_paise": 1059177563,
+            "benchmark_equity_paise": 1073306237,
+            "drawdown_bps": 17
+          },
+          {
+            "timestamp": "2020-07-30T10:00:00.000000+00:00",
+            "equity_paise": 1058307952,
+            "benchmark_equity_paise": 1072403104,
+            "drawdown_bps": 25
+          },
+          {
+            "timestamp": "2020-07-31T10:00:00.000000+00:00",
+            "equity_paise": 1055699119,
+            "benchmark_equity_paise": 1069693705,
+            "drawdown_bps": 50
+          },
+          {
+            "timestamp": "2020-08-03T10:00:00.000000+00:00",
+            "equity_paise": 1055534598,
+            "benchmark_equity_paise": 1069522842,
+            "drawdown_bps": 51
+          },
+          {
+            "timestamp": "2020-08-04T10:00:00.000000+00:00",
+            "equity_paise": 1055887143,
+            "benchmark_equity_paise": 1069888977,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-08-05T10:00:00.000000+00:00",
+            "equity_paise": 1055816634,
+            "benchmark_equity_paise": 1069815750,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-08-06T10:00:00.000000+00:00",
+            "equity_paise": 1053466334,
+            "benchmark_equity_paise": 1067374850,
+            "drawdown_bps": 71
+          },
+          {
+            "timestamp": "2020-08-07T10:00:00.000000+00:00",
+            "equity_paise": 1054876514,
+            "benchmark_equity_paise": 1068839390,
+            "drawdown_bps": 57
+          },
+          {
+            "timestamp": "2020-08-10T10:00:00.000000+00:00",
+            "equity_paise": 1052996274,
+            "benchmark_equity_paise": 1066886670,
+            "drawdown_bps": 75
+          },
+          {
+            "timestamp": "2020-08-11T10:00:00.000000+00:00",
+            "equity_paise": 1052360413,
+            "benchmark_equity_paise": 1066618171,
+            "drawdown_bps": 81
+          },
+          {
+            "timestamp": "2020-08-12T10:00:00.000000+00:00",
+            "equity_paise": 1052310278,
+            "benchmark_equity_paise": 1071548789,
+            "drawdown_bps": 82
+          },
+          {
+            "timestamp": "2020-08-13T10:00:00.000000+00:00",
+            "equity_paise": 1052310278,
+            "benchmark_equity_paise": 1072183423,
+            "drawdown_bps": 82
+          },
+          {
+            "timestamp": "2020-08-14T10:00:00.000000+00:00",
+            "equity_paise": 1052310278,
+            "benchmark_equity_paise": 1069840159,
+            "drawdown_bps": 82
+          },
+          {
+            "timestamp": "2020-08-17T10:00:00.000000+00:00",
+            "equity_paise": 1052310278,
+            "benchmark_equity_paise": 1076235317,
+            "drawdown_bps": 82
+          },
+          {
+            "timestamp": "2020-08-18T10:00:00.000000+00:00",
+            "equity_paise": 1052310278,
+            "benchmark_equity_paise": 1078578581,
+            "drawdown_bps": 82
+          },
+          {
+            "timestamp": "2020-08-19T10:00:00.000000+00:00",
+            "equity_paise": 1052310278,
+            "benchmark_equity_paise": 1079091170,
+            "drawdown_bps": 82
+          },
+          {
+            "timestamp": "2020-08-20T10:00:00.000000+00:00",
+            "equity_paise": 1052310278,
+            "benchmark_equity_paise": 1085779236,
+            "drawdown_bps": 82
+          },
+          {
+            "timestamp": "2020-08-21T10:00:00.000000+00:00",
+            "equity_paise": 1057143353,
+            "benchmark_equity_paise": 1093077527,
+            "drawdown_bps": 36
+          },
+          {
+            "timestamp": "2020-08-24T10:00:00.000000+00:00",
+            "equity_paise": 1056213104,
+            "benchmark_equity_paise": 1092125576,
+            "drawdown_bps": 45
+          },
+          {
+            "timestamp": "2020-08-25T10:00:00.000000+00:00",
+            "equity_paise": 1058174327,
+            "benchmark_equity_paise": 1094639703,
+            "drawdown_bps": 26
+          },
+          {
+            "timestamp": "2020-08-26T10:00:00.000000+00:00",
+            "equity_paise": 1062363347,
+            "benchmark_equity_paise": 1100009683,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-08-27T10:00:00.000000+00:00",
+            "equity_paise": 1061792117,
+            "benchmark_equity_paise": 1099277413,
+            "drawdown_bps": 5
+          },
+          {
+            "timestamp": "2020-08-28T10:00:00.000000+00:00",
+            "equity_paise": 1057603097,
+            "benchmark_equity_paise": 1093907433,
+            "drawdown_bps": 44
+          },
+          {
+            "timestamp": "2020-08-31T10:00:00.000000+00:00",
+            "equity_paise": 1059373910,
+            "benchmark_equity_paise": 1096177470,
+            "drawdown_bps": 28
+          },
+          {
+            "timestamp": "2020-09-01T10:00:00.000000+00:00",
+            "equity_paise": 1059373910,
+            "benchmark_equity_paise": 1096177470,
+            "drawdown_bps": 28
+          },
+          {
+            "timestamp": "2020-09-02T10:00:00.000000+00:00",
+            "equity_paise": 1058707475,
+            "benchmark_equity_paise": 1095323155,
+            "drawdown_bps": 34
+          },
+          {
+            "timestamp": "2020-09-03T10:00:00.000000+00:00",
+            "equity_paise": 1064705390,
+            "benchmark_equity_paise": 1103011990,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-09-04T10:00:00.000000+00:00",
+            "equity_paise": 1070284403,
+            "benchmark_equity_paise": 1110163827,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-09-07T10:00:00.000000+00:00",
+            "equity_paise": 1063639094,
+            "benchmark_equity_paise": 1101645086,
+            "drawdown_bps": 62
+          },
+          {
+            "timestamp": "2020-09-08T10:00:00.000000+00:00",
+            "equity_paise": 1062668003,
+            "benchmark_equity_paise": 1100400227,
+            "drawdown_bps": 71
+          },
+          {
+            "timestamp": "2020-09-09T10:00:00.000000+00:00",
+            "equity_paise": 1062458552,
+            "benchmark_equity_paise": 1100131728,
+            "drawdown_bps": 73
+          },
+          {
+            "timestamp": "2020-09-10T10:00:00.000000+00:00",
+            "equity_paise": 1056803375,
+            "benchmark_equity_paise": 1092882255,
+            "drawdown_bps": 125
+          },
+          {
+            "timestamp": "2020-09-11T10:00:00.000000+00:00",
+            "equity_paise": 1056384473,
+            "benchmark_equity_paise": 1092345257,
+            "drawdown_bps": 129
+          },
+          {
+            "timestamp": "2020-09-14T10:00:00.000000+00:00",
+            "equity_paise": 1060059386,
+            "benchmark_equity_paise": 1097056194,
+            "drawdown_bps": 95
+          },
+          {
+            "timestamp": "2020-09-15T10:00:00.000000+00:00",
+            "equity_paise": 1061734994,
+            "benchmark_equity_paise": 1099204186,
+            "drawdown_bps": 79
+          },
+          {
+            "timestamp": "2020-09-16T10:00:00.000000+00:00",
+            "equity_paise": 1063601012,
+            "benchmark_equity_paise": 1101596268,
+            "drawdown_bps": 62
+          },
+          {
+            "timestamp": "2020-09-17T10:00:00.000000+00:00",
+            "equity_paise": 1064019914,
+            "benchmark_equity_paise": 1102133266,
+            "drawdown_bps": 58
+          },
+          {
+            "timestamp": "2020-09-18T10:00:00.000000+00:00",
+            "equity_paise": 1059621443,
+            "benchmark_equity_paise": 1096494787,
+            "drawdown_bps": 99
+          },
+          {
+            "timestamp": "2020-09-21T10:00:00.000000+00:00",
+            "equity_paise": 1061297051,
+            "benchmark_equity_paise": 1098642779,
+            "drawdown_bps": 83
+          },
+          {
+            "timestamp": "2020-09-22T10:00:00.000000+00:00",
+            "equity_paise": 1060535411,
+            "benchmark_equity_paise": 1097666419,
+            "drawdown_bps": 91
+          },
+          {
+            "timestamp": "2020-09-23T10:00:00.000000+00:00",
+            "equity_paise": 1057012826,
+            "benchmark_equity_paise": 1093150754,
+            "drawdown_bps": 124
+          },
+          {
+            "timestamp": "2020-09-24T10:00:00.000000+00:00",
+            "equity_paise": 1058650352,
+            "benchmark_equity_paise": 1095249928,
+            "drawdown_bps": 108
+          }
+        ],
+        "returns": [
+          {
+            "timestamp": "2020-01-02T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.00018675300000003947
+          },
+          {
+            "timestamp": "2020-01-03T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.00018954139742466403
+          },
+          {
+            "timestamp": "2020-01-06T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0014677929591659922
+          },
+          {
+            "timestamp": "2020-01-07T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0014623894831455875
+          },
+          {
+            "timestamp": "2020-01-08T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.0010221778161136896
+          },
+          {
+            "timestamp": "2020-01-09T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.004092894930856739
+          },
+          {
+            "timestamp": "2020-01-10T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.0011403686726870754
+          },
+          {
+            "timestamp": "2020-01-13T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.00026719950167630735
+          },
+          {
+            "timestamp": "2020-01-14T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0013113562508562104
+          },
+          {
+            "timestamp": "2020-01-15T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -4.850514250986926e-05
+          },
+          {
+            "timestamp": "2020-01-16T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0028619422269986483
+          },
+          {
+            "timestamp": "2020-01-17T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.000991565850963938
+          },
+          {
+            "timestamp": "2020-01-20T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0015735549251003622
+          },
+          {
+            "timestamp": "2020-01-21T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.00026587554063506325
+          },
+          {
+            "timestamp": "2020-01-22T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.0030688380401784343
+          },
+          {
+            "timestamp": "2020-01-23T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0018178847230299056
+          },
+          {
+            "timestamp": "2020-01-24T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.00024194480197792245
+          },
+          {
+            "timestamp": "2020-01-27T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.0008224133480905227
+          },
+          {
+            "timestamp": "2020-01-28T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.0005567963581124546
+          },
+          {
+            "timestamp": "2020-01-29T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 9.688809617602878e-05
+          },
+          {
+            "timestamp": "2020-01-30T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.004359541940203049
+          },
+          {
+            "timestamp": "2020-01-31T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.0005838174352883474
+          },
+          {
+            "timestamp": "2020-02-03T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0017768153681263499
+          },
+          {
+            "timestamp": "2020-02-04T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.002842721584912944
+          },
+          {
+            "timestamp": "2020-02-05T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0018655477248072927
+          },
+          {
+            "timestamp": "2020-02-06T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0012816872553449432
+          },
+          {
+            "timestamp": "2020-02-07T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0006279474062833579
+          },
+          {
+            "timestamp": "2020-02-10T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.00036205000141964483
+          },
+          {
+            "timestamp": "2020-02-11T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.001906106568257404
+          },
+          {
+            "timestamp": "2020-02-12T10:00:00.000000+00:00",
+            "strategy": 0.000508922999999939,
+            "benchmark": 0.0031184472231804428
+          },
+          {
+            "timestamp": "2020-02-13T10:00:00.000000+00:00",
+            "strategy": -0.0005309317965972449,
+            "benchmark": -0.0009157566216229096
+          },
+          {
+            "timestamp": "2020-02-14T10:00:00.000000+00:00",
+            "strategy": -0.0031205885235917608,
+            "benchmark": -0.003401053580727398
+          },
+          {
+            "timestamp": "2020-02-17T10:00:00.000000+00:00",
+            "strategy": 0.0003440312206322016,
+            "benchmark": 0.0004356587516158861
+          },
+          {
+            "timestamp": "2020-02-18T10:00:00.000000+00:00",
+            "strategy": -0.0010606045314762724,
+            "benchmark": -0.0010886725892987892
+          },
+          {
+            "timestamp": "2020-02-19T10:00:00.000000+00:00",
+            "strategy": 0.0013920467968540073,
+            "benchmark": 0.0014289263611533265
+          },
+          {
+            "timestamp": "2020-02-20T10:00:00.000000+00:00",
+            "strategy": 0.0028509070382154444,
+            "benchmark": 0.0029263284869909256
+          },
+          {
+            "timestamp": "2020-02-21T10:00:00.000000+00:00",
+            "strategy": -2.3494235311005696e-05,
+            "benchmark": -2.4113967560079885e-05
+          },
+          {
+            "timestamp": "2020-02-24T10:00:00.000000+00:00",
+            "strategy": 0.0016681298985214976,
+            "benchmark": 0.0017121329830886989
+          },
+          {
+            "timestamp": "2020-02-25T10:00:00.000000+00:00",
+            "strategy": -9.382264086010839e-05,
+            "benchmark": -9.629332924532275e-05
+          },
+          {
+            "timestamp": "2020-02-26T10:00:00.000000+00:00",
+            "strategy": 0.0005629886662439354,
+            "benchmark": 0.0005778156152611569
+          },
+          {
+            "timestamp": "2020-02-27T10:00:00.000000+00:00",
+            "strategy": -0.0011018991146816148,
+            "benchmark": -0.0011309021269779729
+          },
+          {
+            "timestamp": "2020-02-28T10:00:00.000000+00:00",
+            "strategy": 0.0010092325390649304,
+            "benchmark": 0.0010358265559031743
+          },
+          {
+            "timestamp": "2020-03-02T10:00:00.000000+00:00",
+            "strategy": 0.0015943865364000942,
+            "benchmark": 0.0016363563163799277
+          },
+          {
+            "timestamp": "2020-03-03T10:00:00.000000+00:00",
+            "strategy": 0.0019429915692430466,
+            "benchmark": 0.0019940542851977217
+          },
+          {
+            "timestamp": "2020-03-04T10:00:00.000000+00:00",
+            "strategy": -0.00021027726585476358,
+            "benchmark": -0.000215792451953134
+          },
+          {
+            "timestamp": "2020-03-05T10:00:00.000000+00:00",
+            "strategy": -0.00025705960094579705,
+            "benchmark": -0.0002638032569165505
+          },
+          {
+            "timestamp": "2020-03-06T10:00:00.000000+00:00",
+            "strategy": 0.0032023836879799816,
+            "benchmark": 0.0032864166217323465
+          },
+          {
+            "timestamp": "2020-03-09T10:00:00.000000+00:00",
+            "strategy": 0.0009553183042978475,
+            "benchmark": 0.0009803044534202332
+          },
+          {
+            "timestamp": "2020-03-10T10:00:00.000000+00:00",
+            "strategy": 0.000558677000346286,
+            "benchmark": 0.0005732747694120466
+          },
+          {
+            "timestamp": "2020-03-11T10:00:00.000000+00:00",
+            "strategy": 0.00025591731670648876,
+            "benchmark": 0.0002626003938004384
+          },
+          {
+            "timestamp": "2020-03-12T10:00:00.000000+00:00",
+            "strategy": 0.0021398517509729764,
+            "benchmark": 0.0021957176063855943
+          },
+          {
+            "timestamp": "2020-03-13T10:00:00.000000+00:00",
+            "strategy": -0.0012068988398672431,
+            "benchmark": -0.0012383387353583908
+          },
+          {
+            "timestamp": "2020-03-16T10:00:00.000000+00:00",
+            "strategy": 0.006901578650354345,
+            "benchmark": 0.007081588721033816
+          },
+          {
+            "timestamp": "2020-03-17T10:00:00.000000+00:00",
+            "strategy": -0.0052387880439001,
+            "benchmark": -0.00537446763691285
+          },
+          {
+            "timestamp": "2020-03-18T10:00:00.000000+00:00",
+            "strategy": 0.0005799975197438023,
+            "benchmark": 0.0005951000681840846
+          },
+          {
+            "timestamp": "2020-03-19T10:00:00.000000+00:00",
+            "strategy": 0.002295458817764162,
+            "benchmark": 0.002355194693486551
+          },
+          {
+            "timestamp": "2020-03-20T10:00:00.000000+00:00",
+            "strategy": -9.253340420012357e-05,
+            "benchmark": -9.49357892878755e-05
+          },
+          {
+            "timestamp": "2020-03-23T10:00:00.000000+00:00",
+            "strategy": 0.0019665168077478423,
+            "benchmark": 0.002017577062637832
+          },
+          {
+            "timestamp": "2020-03-24T10:00:00.000000+00:00",
+            "strategy": 0.0032095217894203554,
+            "benchmark": 0.0032926886493380714
+          },
+          {
+            "timestamp": "2020-03-25T10:00:00.000000+00:00",
+            "strategy": 0.002094475453647604,
+            "benchmark": 0.0021485705132355815
+          },
+          {
+            "timestamp": "2020-03-26T10:00:00.000000+00:00",
+            "strategy": 0.003881610190937357,
+            "benchmark": 0.003981647531243304
+          },
+          {
+            "timestamp": "2020-03-27T10:00:00.000000+00:00",
+            "strategy": -0.003386136269473483,
+            "benchmark": -0.0034730581021898965
+          },
+          {
+            "timestamp": "2020-03-30T10:00:00.000000+00:00",
+            "strategy": -0.00406339515360421,
+            "benchmark": -0.004168065691669609
+          },
+          {
+            "timestamp": "2020-03-31T10:00:00.000000+00:00",
+            "strategy": 0.0050942044489832305,
+            "benchmark": 0.005225977232560908
+          },
+          {
+            "timestamp": "2020-04-01T10:00:00.000000+00:00",
+            "strategy": -0.0018805772618087913,
+            "benchmark": -0.0019289696245421428
+          },
+          {
+            "timestamp": "2020-04-02T10:00:00.000000+00:00",
+            "strategy": 0.0018151892583144758,
+            "benchmark": 0.001861989285881327
+          },
+          {
+            "timestamp": "2020-04-03T10:00:00.000000+00:00",
+            "strategy": 0.0012385141402715405,
+            "benchmark": 0.001270386723627892
+          },
+          {
+            "timestamp": "2020-04-06T10:00:00.000000+00:00",
+            "strategy": -0.0007788405943410792,
+            "benchmark": -0.0007988582633523533
+          },
+          {
+            "timestamp": "2020-04-07T10:00:00.000000+00:00",
+            "strategy": 0.0017422947690088897,
+            "benchmark": 0.0017871108251554801
+          },
+          {
+            "timestamp": "2020-04-08T10:00:00.000000+00:00",
+            "strategy": 0.004302391026799635,
+            "benchmark": 0.004412861557987702
+          },
+          {
+            "timestamp": "2020-04-09T10:00:00.000000+00:00",
+            "strategy": 0.005947412215533632,
+            "benchmark": 0.006099450282211816
+          },
+          {
+            "timestamp": "2020-04-10T10:00:00.000000+00:00",
+            "strategy": -0.0016536177125672236,
+            "benchmark": -0.0016956340799469949
+          },
+          {
+            "timestamp": "2020-04-13T10:00:00.000000+00:00",
+            "strategy": -0.001202560338995684,
+            "benchmark": -0.0012331677991161971
+          },
+          {
+            "timestamp": "2020-04-14T10:00:00.000000+00:00",
+            "strategy": 0.0019309565977572163,
+            "benchmark": 0.001980163816234004
+          },
+          {
+            "timestamp": "2020-04-15T10:00:00.000000+00:00",
+            "strategy": -0.0007935674312798957,
+            "benchmark": -0.000813750212663833
+          },
+          {
+            "timestamp": "2020-04-16T10:00:00.000000+00:00",
+            "strategy": 0.002359901679774401,
+            "benchmark": 0.002419969882922368
+          },
+          {
+            "timestamp": "2020-04-17T10:00:00.000000+00:00",
+            "strategy": -0.0033730529102938833,
+            "benchmark": -0.0034587022807565093
+          },
+          {
+            "timestamp": "2020-04-20T10:00:00.000000+00:00",
+            "strategy": -0.00363432902333094,
+            "benchmark": -0.0037269330694986724
+          },
+          {
+            "timestamp": "2020-04-21T10:00:00.000000+00:00",
+            "strategy": 0.0009118963873395725,
+            "benchmark": 0.0009352187651174848
+          },
+          {
+            "timestamp": "2020-04-22T10:00:00.000000+00:00",
+            "strategy": -0.0005238627142036822,
+            "benchmark": -0.0005372483452086296
+          },
+          {
+            "timestamp": "2020-04-23T10:00:00.000000+00:00",
+            "strategy": 0.00011394288917121465,
+            "benchmark": 0.0001168558991619939
+          },
+          {
+            "timestamp": "2020-04-24T10:00:00.000000+00:00",
+            "strategy": -0.0017089486150240196,
+            "benchmark": -0.001752633681846305
+          },
+          {
+            "timestamp": "2020-04-27T10:00:00.000000+00:00",
+            "strategy": -0.0006390996714407127,
+            "benchmark": -0.0006554653652323106
+          },
+          {
+            "timestamp": "2020-04-28T10:00:00.000000+00:00",
+            "strategy": -0.003037664809925289,
+            "benchmark": -0.0031155025888959242
+          },
+          {
+            "timestamp": "2020-04-29T10:00:00.000000+00:00",
+            "strategy": 0.0018327340346455667,
+            "benchmark": 0.001879843175917939
+          },
+          {
+            "timestamp": "2020-04-30T10:00:00.000000+00:00",
+            "strategy": 0.001966584860238596,
+            "benchmark": 0.0020170396958041348
+          },
+          {
+            "timestamp": "2020-05-01T10:00:00.000000+00:00",
+            "strategy": 0.00020540145296288337,
+            "benchmark": 0.000210660638690241
+          },
+          {
+            "timestamp": "2020-05-04T10:00:00.000000+00:00",
+            "strategy": 0.002715305928059797,
+            "benchmark": 0.002784815127305107
+          },
+          {
+            "timestamp": "2020-05-05T10:00:00.000000+00:00",
+            "strategy": -0.001820472609886603,
+            "benchmark": -0.0018669455252577905
+          },
+          {
+            "timestamp": "2020-05-06T10:00:00.000000+00:00",
+            "strategy": 0.003214434765371754,
+            "benchmark": 0.003296646147039395
+          },
+          {
+            "timestamp": "2020-05-07T10:00:00.000000+00:00",
+            "strategy": 0.001386186185626359,
+            "benchmark": 0.001421522360591343
+          },
+          {
+            "timestamp": "2020-05-08T10:00:00.000000+00:00",
+            "strategy": -9.077162841786279e-05,
+            "benchmark": -9.308226250481777e-05
+          },
+          {
+            "timestamp": "2020-05-11T10:00:00.000000+00:00",
+            "strategy": -0.0008170188178888704,
+            "benchmark": -0.0008378183485712176
+          },
+          {
+            "timestamp": "2020-05-12T10:00:00.000000+00:00",
+            "strategy": 0.000613265162594745,
+            "benchmark": 0.0006288906575604436
+          },
+          {
+            "timestamp": "2020-05-13T10:00:00.000000+00:00",
+            "strategy": -0.0002723952439730448,
+            "benchmark": -0.00027933129007706725
+          },
+          {
+            "timestamp": "2020-05-14T10:00:00.000000+00:00",
+            "strategy": 0.0014304646826346357,
+            "benchmark": 0.0014668990237014512
+          },
+          {
+            "timestamp": "2020-05-15T10:00:00.000000+00:00",
+            "strategy": -6.802006553829898e-05,
+            "benchmark": -6.97500182282873e-05
+          },
+          {
+            "timestamp": "2020-05-18T10:00:00.000000+00:00",
+            "strategy": 0.002222139957689384,
+            "benchmark": 0.0022786595320027914
+          },
+          {
+            "timestamp": "2020-05-19T10:00:00.000000+00:00",
+            "strategy": -0.00018099697959894634,
+            "benchmark": -0.0001855901263102533
+          },
+          {
+            "timestamp": "2020-05-20T10:00:00.000000+00:00",
+            "strategy": 0.0018102974543607875,
+            "benchmark": 0.0018562457639885732
+          },
+          {
+            "timestamp": "2020-05-21T10:00:00.000000+00:00",
+            "strategy": 0.0021232557843327005,
+            "benchmark": 0.0021770476372318104
+          },
+          {
+            "timestamp": "2020-05-22T10:00:00.000000+00:00",
+            "strategy": -0.0015327179173335592,
+            "benchmark": -0.0015714643720079469
+          },
+          {
+            "timestamp": "2020-05-25T10:00:00.000000+00:00",
+            "strategy": -0.0033410363333883364,
+            "benchmark": -0.0034256292404380995
+          },
+          {
+            "timestamp": "2020-05-26T10:00:00.000000+00:00",
+            "strategy": -0.0003397536766810427,
+            "benchmark": -0.00034838559262007074
+          },
+          {
+            "timestamp": "2020-05-27T10:00:00.000000+00:00",
+            "strategy": 0.0017446616288323558,
+            "benchmark": 0.0017890026381943702
+          },
+          {
+            "timestamp": "2020-05-28T10:00:00.000000+00:00",
+            "strategy": 0.001719004604228136,
+            "benchmark": 0.0017626155138936728
+          },
+          {
+            "timestamp": "2020-05-29T10:00:00.000000+00:00",
+            "strategy": 0.004448194415331841,
+            "benchmark": 0.0045608459326904605
+          },
+          {
+            "timestamp": "2020-06-01T10:00:00.000000+00:00",
+            "strategy": -0.0030122761989432867,
+            "benchmark": -0.0030882164150415337
+          },
+          {
+            "timestamp": "2020-06-02T10:00:00.000000+00:00",
+            "strategy": 0.0016459742673398114,
+            "benchmark": 0.0016875982229971331
+          },
+          {
+            "timestamp": "2020-06-03T10:00:00.000000+00:00",
+            "strategy": 9.004216372865415e-05,
+            "benchmark": 9.231534429576804e-05
+          },
+          {
+            "timestamp": "2020-06-04T10:00:00.000000+00:00",
+            "strategy": 0.000202576627951645,
+            "benchmark": 0.00020769035165901784
+          },
+          {
+            "timestamp": "2020-06-05T10:00:00.000000+00:00",
+            "strategy": 0.0005851028414773918,
+            "benchmark": 0.0005998697620752669
+          },
+          {
+            "timestamp": "2020-06-08T10:00:00.000000+00:00",
+            "strategy": -0.0017767728850097697,
+            "benchmark": -0.0018215884843012509
+          },
+          {
+            "timestamp": "2020-06-09T10:00:00.000000+00:00",
+            "strategy": 0.0025009219276874717,
+            "benchmark": 0.0025641178784534535
+          },
+          {
+            "timestamp": "2020-06-10T10:00:00.000000+00:00",
+            "strategy": -0.0007191878689640774,
+            "benchmark": -0.00073731459261972
+          },
+          {
+            "timestamp": "2020-06-11T10:00:00.000000+00:00",
+            "strategy": 0.0008546502484856333,
+            "benchmark": 0.000876207119030914
+          },
+          {
+            "timestamp": "2020-06-12T10:00:00.000000+00:00",
+            "strategy": 0.0023595170195351844,
+            "benchmark": 0.0024189790916742115
+          },
+          {
+            "timestamp": "2020-06-15T10:00:00.000000+00:00",
+            "strategy": -0.0017486580831461707,
+            "benchmark": -0.0017926195873710915
+          },
+          {
+            "timestamp": "2020-06-16T10:00:00.000000+00:00",
+            "strategy": 0.0011453561984315908,
+            "benchmark": 0.0011742023205911778
+          },
+          {
+            "timestamp": "2020-06-17T10:00:00.000000+00:00",
+            "strategy": 0.00013459363040202454,
+            "benchmark": 0.00013797943370996713
+          },
+          {
+            "timestamp": "2020-06-18T10:00:00.000000+00:00",
+            "strategy": -0.000538302069577834,
+            "benchmark": -0.0005518415920499065
+          },
+          {
+            "timestamp": "2020-06-19T10:00:00.000000+00:00",
+            "strategy": 0.00026929599738156895,
+            "benchmark": 0.00027607314466870925
+          },
+          {
+            "timestamp": "2020-06-22T10:00:00.000000+00:00",
+            "strategy": -0.0027819761312402047,
+            "benchmark": -0.0028519684763368414
+          },
+          {
+            "timestamp": "2020-06-23T10:00:00.000000+00:00",
+            "strategy": -0.001079898237407173,
+            "benchmark": -0.0011071453409026155
+          },
+          {
+            "timestamp": "2020-06-24T10:00:00.000000+00:00",
+            "strategy": 0.001846820533809801,
+            "benchmark": 0.0018934696367951531
+          },
+          {
+            "timestamp": "2020-06-25T10:00:00.000000+00:00",
+            "strategy": 0.004518617452501594,
+            "benchmark": 0.0046325381491347795
+          },
+          {
+            "timestamp": "2020-06-26T10:00:00.000000+00:00",
+            "strategy": -0.00038045250600249325,
+            "benchmark": -0.00039000001916389415
+          },
+          {
+            "timestamp": "2020-06-29T10:00:00.000000+00:00",
+            "strategy": 0.0005373138426367774,
+            "benchmark": 0.0005508030755589921
+          },
+          {
+            "timestamp": "2020-06-30T10:00:00.000000+00:00",
+            "strategy": -0.002282357488933462,
+            "benchmark": -0.002339624398811191
+          },
+          {
+            "timestamp": "2020-07-01T10:00:00.000000+00:00",
+            "strategy": 0.002556705450522445,
+            "benchmark": 0.0026210064988372306
+          },
+          {
+            "timestamp": "2020-07-02T10:00:00.000000+00:00",
+            "strategy": 0.0003355507075877284,
+            "benchmark": 0.00034396773449518747
+          },
+          {
+            "timestamp": "2020-07-03T10:00:00.000000+00:00",
+            "strategy": 0.003108393533330922,
+            "benchmark": 0.003186338342075601
+          },
+          {
+            "timestamp": "2020-07-06T10:00:00.000000+00:00",
+            "strategy": -0.0011592488554277303,
+            "benchmark": -0.0011882253780192142
+          },
+          {
+            "timestamp": "2020-07-07T10:00:00.000000+00:00",
+            "strategy": -0.0009374030666622346,
+            "benchmark": -0.0009608622185036664
+          },
+          {
+            "timestamp": "2020-07-08T10:00:00.000000+00:00",
+            "strategy": 0.0031499487811559312,
+            "benchmark": 0.0032288542175749058
+          },
+          {
+            "timestamp": "2020-07-09T10:00:00.000000+00:00",
+            "strategy": 0.0028060090621651046,
+            "benchmark": 0.002876072668679175
+          },
+          {
+            "timestamp": "2020-07-10T10:00:00.000000+00:00",
+            "strategy": 0.0025316662254926126,
+            "benchmark": 0.0025946984446676424
+          },
+          {
+            "timestamp": "2020-07-13T10:00:00.000000+00:00",
+            "strategy": -0.0011075759109357985,
+            "benchmark": -0.001135080442168368
+          },
+          {
+            "timestamp": "2020-07-14T10:00:00.000000+00:00",
+            "strategy": -0.0010422757557992934,
+            "benchmark": -0.0010681880950534905
+          },
+          {
+            "timestamp": "2020-07-15T10:00:00.000000+00:00",
+            "strategy": -0.0007991718342099663,
+            "benchmark": -0.0008190615377822175
+          },
+          {
+            "timestamp": "2020-07-16T10:00:00.000000+00:00",
+            "strategy": -0.001510754150117366,
+            "benchmark": -0.001548384460190122
+          },
+          {
+            "timestamp": "2020-07-17T10:00:00.000000+00:00",
+            "strategy": -0.0001780047037116539,
+            "benchmark": -0.00018244537325018406
+          },
+          {
+            "timestamp": "2020-07-20T10:00:00.000000+00:00",
+            "strategy": 0.004228364381900107,
+            "benchmark": 0.004333868308913358
+          },
+          {
+            "timestamp": "2020-07-21T10:00:00.000000+00:00",
+            "strategy": -0.0008421121194883696,
+            "benchmark": -0.0008630333887297281
+          },
+          {
+            "timestamp": "2020-07-22T10:00:00.000000+00:00",
+            "strategy": -0.000510129026578765,
+            "benchmark": -0.0005228135197548056
+          },
+          {
+            "timestamp": "2020-07-23T10:00:00.000000+00:00",
+            "strategy": -0.000798870351164882,
+            "benchmark": -0.0008187448644135786
+          },
+          {
+            "timestamp": "2020-07-24T10:00:00.000000+00:00",
+            "strategy": 0.0003997545276221981,
+            "benchmark": 0.00040970787842820044
+          },
+          {
+            "timestamp": "2020-07-27T10:00:00.000000+00:00",
+            "strategy": -0.0011321852320904657,
+            "benchmark": -0.0011603635787796884
+          },
+          {
+            "timestamp": "2020-07-28T10:00:00.000000+00:00",
+            "strategy": -0.000266698477275118,
+            "benchmark": -0.0002733439027279294
+          },
+          {
+            "timestamp": "2020-07-29T10:00:00.000000+00:00",
+            "strategy": 0.0018451565682668924,
+            "benchmark": 0.0018911455936523325
+          },
+          {
+            "timestamp": "2020-07-30T10:00:00.000000+00:00",
+            "strategy": -0.0008210247557897121,
+            "benchmark": -0.0008414495032884606
+          },
+          {
+            "timestamp": "2020-07-31T10:00:00.000000+00:00",
+            "strategy": -0.002465098173995428,
+            "benchmark": -0.0025264744105030212
+          },
+          {
+            "timestamp": "2020-08-03T10:00:00.000000+00:00",
+            "strategy": -0.0001558408044858295,
+            "benchmark": -0.0001597307707816853
+          },
+          {
+            "timestamp": "2020-08-04T10:00:00.000000+00:00",
+            "strategy": 0.00033399663134492386,
+            "benchmark": 0.000342334904521735
+          },
+          {
+            "timestamp": "2020-08-05T10:00:00.000000+00:00",
+            "strategy": -6.677702296831178e-05,
+            "benchmark": -6.844355028812199e-05
+          },
+          {
+            "timestamp": "2020-08-06T10:00:00.000000+00:00",
+            "strategy": -0.002226049414561504,
+            "benchmark": -0.0022816078376113325
+          },
+          {
+            "timestamp": "2020-08-07T10:00:00.000000+00:00",
+            "strategy": 0.001338609459540674,
+            "benchmark": 0.001372095285925079
+          },
+          {
+            "timestamp": "2020-08-10T10:00:00.000000+00:00",
+            "strategy": -0.0017824266395601862,
+            "benchmark": -0.0018269536267745412
+          },
+          {
+            "timestamp": "2020-08-11T10:00:00.000000+00:00",
+            "strategy": -0.0006038587369208148,
+            "benchmark": -0.00025166590562053504
+          },
+          {
+            "timestamp": "2020-08-12T10:00:00.000000+00:00",
+            "strategy": -4.7640522563008325e-05,
+            "benchmark": 0.004622664542998756
+          },
+          {
+            "timestamp": "2020-08-13T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0005922586134339269
+          },
+          {
+            "timestamp": "2020-08-14T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.0021855066490801267
+          },
+          {
+            "timestamp": "2020-08-17T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.005977676147414179
+          },
+          {
+            "timestamp": "2020-08-18T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0021772784845341953
+          },
+          {
+            "timestamp": "2020-08-19T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.000475244927935492
+          },
+          {
+            "timestamp": "2020-08-20T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.006197869268080414
+          },
+          {
+            "timestamp": "2020-08-21T10:00:00.000000+00:00",
+            "strategy": 0.004592823144506042,
+            "benchmark": 0.0067217080213164415
+          },
+          {
+            "timestamp": "2020-08-24T10:00:00.000000+00:00",
+            "strategy": -0.0008799648575191776,
+            "benchmark": -0.0008708906518393178
+          },
+          {
+            "timestamp": "2020-08-25T10:00:00.000000+00:00",
+            "strategy": 0.0018568440332473735,
+            "benchmark": 0.0023020493753183047
+          },
+          {
+            "timestamp": "2020-08-26T10:00:00.000000+00:00",
+            "strategy": 0.00395872390126506,
+            "benchmark": 0.004905705489471002
+          },
+          {
+            "timestamp": "2020-08-27T10:00:00.000000+00:00",
+            "strategy": -0.0005376973910226068,
+            "benchmark": -0.0006656941400760008
+          },
+          {
+            "timestamp": "2020-08-28T10:00:00.000000+00:00",
+            "strategy": -0.003945235543691639,
+            "benchmark": -0.004885008949055858
+          },
+          {
+            "timestamp": "2020-08-31T10:00:00.000000+00:00",
+            "strategy": 0.0016743644236889565,
+            "benchmark": 0.002075163703545213
+          },
+          {
+            "timestamp": "2020-09-01T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0
+          },
+          {
+            "timestamp": "2020-09-02T10:00:00.000000+00:00",
+            "strategy": -0.0006290838331104442,
+            "benchmark": -0.0007793582913175889
+          },
+          {
+            "timestamp": "2020-09-03T10:00:00.000000+00:00",
+            "strategy": 0.005665318458245583,
+            "benchmark": 0.0070196954797325795
+          },
+          {
+            "timestamp": "2020-09-04T10:00:00.000000+00:00",
+            "strategy": 0.005239959384445214,
+            "benchmark": 0.006483915918266581
+          },
+          {
+            "timestamp": "2020-09-07T10:00:00.000000+00:00",
+            "strategy": -0.006208918845657552,
+            "benchmark": -0.007673408908503321
+          },
+          {
+            "timestamp": "2020-09-08T10:00:00.000000+00:00",
+            "strategy": -0.0009129891948104207,
+            "benchmark": -0.0011300000479465
+          },
+          {
+            "timestamp": "2020-09-09T10:00:00.000000+00:00",
+            "strategy": -0.00019709918752486288,
+            "benchmark": -0.00024400122192991258
+          },
+          {
+            "timestamp": "2020-09-10T10:00:00.000000+00:00",
+            "strategy": -0.005322727168372454,
+            "benchmark": -0.006589640872533775
+          },
+          {
+            "timestamp": "2020-09-11T10:00:00.000000+00:00",
+            "strategy": -0.00039638594076218947,
+            "benchmark": -0.0004913594282853762
+          },
+          {
+            "timestamp": "2020-09-14T10:00:00.000000+00:00",
+            "strategy": 0.0034787646864626875,
+            "benchmark": 0.004312681333865198
+          },
+          {
+            "timestamp": "2020-09-15T10:00:00.000000+00:00",
+            "strategy": 0.001580673707652025,
+            "benchmark": 0.0019579598672774257
+          },
+          {
+            "timestamp": "2020-09-16T10:00:00.000000+00:00",
+            "strategy": 0.001757517657932528,
+            "benchmark": 0.0021761944054314863
+          },
+          {
+            "timestamp": "2020-09-17T10:00:00.000000+00:00",
+            "strategy": 0.00039385257749269265,
+            "benchmark": 0.0004874726028030185
+          },
+          {
+            "timestamp": "2020-09-18T10:00:00.000000+00:00",
+            "strategy": -0.004133823946456672,
+            "benchmark": -0.005115968434982299
+          },
+          {
+            "timestamp": "2020-09-21T10:00:00.000000+00:00",
+            "strategy": 0.0015813270022697612,
+            "benchmark": 0.0019589623457096916
+          },
+          {
+            "timestamp": "2020-09-22T10:00:00.000000+00:00",
+            "strategy": -0.0007176501614531983,
+            "benchmark": -0.0008886965068742869
+          },
+          {
+            "timestamp": "2020-09-23T10:00:00.000000+00:00",
+            "strategy": -0.0033215156829874415,
+            "benchmark": -0.0041138773327090705
+          },
+          {
+            "timestamp": "2020-09-24T10:00:00.000000+00:00",
+            "strategy": 0.0015492016366507322,
+            "benchmark": 0.0019202968962137579
+          }
+        ],
+        "metrics": {
+          "observations": 192,
+          "periods_per_year": 252,
+          "risk_free_rate": 0.0,
+          "total_return": 0.058650351999999906,
+          "annualized_return": 0.07809693093696565,
+          "annualized_volatility": 0.032690553699459765,
+          "max_drawdown": 0.012987136840487024,
+          "sharpe": 2.3168741744689316,
+          "sortino": 3.7873419525393452,
+          "calmar": 6.0134063339889305
+        },
+        "benchmark_metrics": {
+          "observations": 192,
+          "periods_per_year": 252,
+          "risk_free_rate": 0.0,
+          "total_return": 0.0952499280000001,
+          "annualized_return": 0.12754177913497042,
+          "annualized_volatility": 0.03916106026298216,
+          "max_drawdown": 0.01605039685732801,
+          "sharpe": 3.085484488309948,
+          "sortino": 5.158605449173938,
+          "calmar": 7.946331811524002
+        },
+        "trade_metrics": {
+          "closed_trades": 2,
+          "win_rate": 1.0,
+          "profit_factor": null,
+          "expectancy": 26155139.0,
+          "mean_trade_duration": 127.5,
+          "turnover": 0.7793175926971547
+        },
+        "benchmark_trade_metrics": {
+          "closed_trades": 0,
+          "win_rate": null,
+          "profit_factor": null,
+          "expectancy": null,
+          "mean_trade_duration": null,
+          "turnover": 0.2331966900827061
+        },
+        "order_counts": {
+          "strategy": 3,
+          "benchmark": 1
+        }
+      },
+      "validation": {
+        "start": "2020-09-25T10:00:00.000000+00:00",
+        "end": "2020-12-23T10:00:00.000000+00:00",
+        "curve": [
+          {
+            "timestamp": "2020-09-25T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1000000000,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-09-28T10:00:00.000000+00:00",
+            "equity_paise": 1002418735,
+            "benchmark_equity_paise": 1002418735,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-09-29T10:00:00.000000+00:00",
+            "equity_paise": 999420438,
+            "benchmark_equity_paise": 999420438,
+            "drawdown_bps": 29
+          },
+          {
+            "timestamp": "2020-09-30T10:00:00.000000+00:00",
+            "equity_paise": 1002084391,
+            "benchmark_equity_paise": 1002084391,
+            "drawdown_bps": 3
+          },
+          {
+            "timestamp": "2020-10-01T10:00:00.000000+00:00",
+            "equity_paise": 1002491137,
+            "benchmark_equity_paise": 1002491137,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-10-02T10:00:00.000000+00:00",
+            "equity_paise": 1003793164,
+            "benchmark_equity_paise": 1004224757,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-10-05T10:00:00.000000+00:00",
+            "equity_paise": 1005355993,
+            "benchmark_equity_paise": 1008098867,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-10-06T10:00:00.000000+00:00",
+            "equity_paise": 1006076066,
+            "benchmark_equity_paise": 1009920937,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-10-07T10:00:00.000000+00:00",
+            "equity_paise": 1008138411,
+            "benchmark_equity_paise": 1015139487,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-10-08T10:00:00.000000+00:00",
+            "equity_paise": 1008103456,
+            "benchmark_equity_paise": 1015051037,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-10-09T10:00:00.000000+00:00",
+            "equity_paise": 1008963349,
+            "benchmark_equity_paise": 1017226907,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-10-12T10:00:00.000000+00:00",
+            "equity_paise": 1007914699,
+            "benchmark_equity_paise": 1014573407,
+            "drawdown_bps": 10
+          },
+          {
+            "timestamp": "2020-10-13T10:00:00.000000+00:00",
+            "equity_paise": 1006180931,
+            "benchmark_equity_paise": 1010186287,
+            "drawdown_bps": 27
+          },
+          {
+            "timestamp": "2020-10-14T10:00:00.000000+00:00",
+            "equity_paise": 1006355706,
+            "benchmark_equity_paise": 1010628537,
+            "drawdown_bps": 25
+          },
+          {
+            "timestamp": "2020-10-15T10:00:00.000000+00:00",
+            "equity_paise": 1005747489,
+            "benchmark_equity_paise": 1009089507,
+            "drawdown_bps": 31
+          },
+          {
+            "timestamp": "2020-10-16T10:00:00.000000+00:00",
+            "equity_paise": 1006020138,
+            "benchmark_equity_paise": 1009779417,
+            "drawdown_bps": 29
+          },
+          {
+            "timestamp": "2020-10-19T10:00:00.000000+00:00",
+            "equity_paise": 1002587557,
+            "benchmark_equity_paise": 1001093627,
+            "drawdown_bps": 63
+          },
+          {
+            "timestamp": "2020-10-20T10:00:00.000000+00:00",
+            "equity_paise": 1003342585,
+            "benchmark_equity_paise": 1003004147,
+            "drawdown_bps": 55
+          },
+          {
+            "timestamp": "2020-10-21T10:00:00.000000+00:00",
+            "equity_paise": 1002818260,
+            "benchmark_equity_paise": 1001677397,
+            "drawdown_bps": 60
+          },
+          {
+            "timestamp": "2020-10-22T10:00:00.000000+00:00",
+            "equity_paise": 1004069649,
+            "benchmark_equity_paise": 1004843907,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-10-23T10:00:00.000000+00:00",
+            "equity_paise": 1005048389,
+            "benchmark_equity_paise": 1007320507,
+            "drawdown_bps": 38
+          },
+          {
+            "timestamp": "2020-10-26T10:00:00.000000+00:00",
+            "equity_paise": 1005195200,
+            "benchmark_equity_paise": 1007691997,
+            "drawdown_bps": 37
+          },
+          {
+            "timestamp": "2020-10-27T10:00:00.000000+00:00",
+            "equity_paise": 1008348141,
+            "benchmark_equity_paise": 1015670187,
+            "drawdown_bps": 6
+          },
+          {
+            "timestamp": "2020-10-28T10:00:00.000000+00:00",
+            "equity_paise": 1008872466,
+            "benchmark_equity_paise": 1016996937,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-10-29T10:00:00.000000+00:00",
+            "equity_paise": 1007404356,
+            "benchmark_equity_paise": 1013282037,
+            "drawdown_bps": 15
+          },
+          {
+            "timestamp": "2020-10-30T10:00:00.000000+00:00",
+            "equity_paise": 1006866049,
+            "benchmark_equity_paise": 1011919907,
+            "drawdown_bps": 20
+          },
+          {
+            "timestamp": "2020-11-02T10:00:00.000000+00:00",
+            "equity_paise": 1006111021,
+            "benchmark_equity_paise": 1010009387,
+            "drawdown_bps": 28
+          },
+          {
+            "timestamp": "2020-11-03T10:00:00.000000+00:00",
+            "equity_paise": 1006376679,
+            "benchmark_equity_paise": 1010681607,
+            "drawdown_bps": 25
+          },
+          {
+            "timestamp": "2020-11-04T10:00:00.000000+00:00",
+            "equity_paise": 1006796139,
+            "benchmark_equity_paise": 1011743007,
+            "drawdown_bps": 21
+          },
+          {
+            "timestamp": "2020-11-05T10:00:00.000000+00:00",
+            "equity_paise": 1007614086,
+            "benchmark_equity_paise": 1013812737,
+            "drawdown_bps": 13
+          },
+          {
+            "timestamp": "2020-11-06T10:00:00.000000+00:00",
+            "equity_paise": 1006684283,
+            "benchmark_equity_paise": 1011459967,
+            "drawdown_bps": 22
+          },
+          {
+            "timestamp": "2020-11-09T10:00:00.000000+00:00",
+            "equity_paise": 1005754480,
+            "benchmark_equity_paise": 1009107197,
+            "drawdown_bps": 31
+          },
+          {
+            "timestamp": "2020-11-10T10:00:00.000000+00:00",
+            "equity_paise": 1006166949,
+            "benchmark_equity_paise": 1010150907,
+            "drawdown_bps": 27
+          },
+          {
+            "timestamp": "2020-11-11T10:00:00.000000+00:00",
+            "equity_paise": 1007949654,
+            "benchmark_equity_paise": 1014661857,
+            "drawdown_bps": 10
+          },
+          {
+            "timestamp": "2020-11-12T10:00:00.000000+00:00",
+            "equity_paise": 1005216173,
+            "benchmark_equity_paise": 1007745067,
+            "drawdown_bps": 37
+          },
+          {
+            "timestamp": "2020-11-13T10:00:00.000000+00:00",
+            "equity_paise": 1003300639,
+            "benchmark_equity_paise": 1002898007,
+            "drawdown_bps": 56
+          },
+          {
+            "timestamp": "2020-11-16T10:00:00.000000+00:00",
+            "equity_paise": 1004027703,
+            "benchmark_equity_paise": 1004737767,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-11-17T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1004525487,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-11-18T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1006064517,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-11-19T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1010610847,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-11-20T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1004136307,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-11-23T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1001783537,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-11-24T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1002119647,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-11-25T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1003747127,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-11-26T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1003658677,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-11-27T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1002349617,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-11-30T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 999147727,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-12-01T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1000386027,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-12-02T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1001730467,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-12-03T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1012326777,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-12-04T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1009001057,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-12-07T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1001465117,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-12-08T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1004065547,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-12-09T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1014272677,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-12-10T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1016183197,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-12-11T10:00:00.000000+00:00",
+            "equity_paise": 1004090622,
+            "benchmark_equity_paise": 1021932447,
+            "drawdown_bps": 48
+          },
+          {
+            "timestamp": "2020-12-14T10:00:00.000000+00:00",
+            "equity_paise": 1001560710,
+            "benchmark_equity_paise": 1015157177,
+            "drawdown_bps": 73
+          },
+          {
+            "timestamp": "2020-12-15T10:00:00.000000+00:00",
+            "equity_paise": 1000157778,
+            "benchmark_equity_paise": 1013936567,
+            "drawdown_bps": 87
+          },
+          {
+            "timestamp": "2020-12-16T10:00:00.000000+00:00",
+            "equity_paise": 997896218,
+            "benchmark_equity_paise": 1011459967,
+            "drawdown_bps": 109
+          },
+          {
+            "timestamp": "2020-12-17T10:00:00.000000+00:00",
+            "equity_paise": 1014244066,
+            "benchmark_equity_paise": 1029362247,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-12-18T10:00:00.000000+00:00",
+            "equity_paise": 1034016562,
+            "benchmark_equity_paise": 1051014807,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-12-21T10:00:00.000000+00:00",
+            "equity_paise": 1028637280,
+            "benchmark_equity_paise": 1045124037,
+            "drawdown_bps": 52
+          },
+          {
+            "timestamp": "2020-12-22T10:00:00.000000+00:00",
+            "equity_paise": 1064127618,
+            "benchmark_equity_paise": 1083988967,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-12-23T10:00:00.000000+00:00",
+            "equity_paise": 1063998386,
+            "benchmark_equity_paise": 1083847447,
+            "drawdown_bps": 1
+          }
+        ],
+        "returns": [
+          {
+            "timestamp": "2020-09-28T10:00:00.000000+00:00",
+            "strategy": 0.002418735000000005,
+            "benchmark": 0.002418735000000005
+          },
+          {
+            "timestamp": "2020-09-29T10:00:00.000000+00:00",
+            "strategy": -0.002991062412655343,
+            "benchmark": -0.002991062412655343
+          },
+          {
+            "timestamp": "2020-09-30T10:00:00.000000+00:00",
+            "strategy": 0.0026654978212483638,
+            "benchmark": 0.0026654978212483638
+          },
+          {
+            "timestamp": "2020-10-01T10:00:00.000000+00:00",
+            "strategy": 0.00040589994580608746,
+            "benchmark": 0.00040589994580608746
+          },
+          {
+            "timestamp": "2020-10-02T10:00:00.000000+00:00",
+            "strategy": 0.0012987915323583454,
+            "benchmark": 0.0017293120467756218
+          },
+          {
+            "timestamp": "2020-10-05T10:00:00.000000+00:00",
+            "strategy": 0.0015569233344570055,
+            "benchmark": 0.0038578116830871867
+          },
+          {
+            "timestamp": "2020-10-06T10:00:00.000000+00:00",
+            "strategy": 0.0007162368404960429,
+            "benchmark": 0.0018074318498366715
+          },
+          {
+            "timestamp": "2020-10-07T10:00:00.000000+00:00",
+            "strategy": 0.0020498897346794553,
+            "benchmark": 0.005167285684265499
+          },
+          {
+            "timestamp": "2020-10-08T10:00:00.000000+00:00",
+            "strategy": -3.467281835367597e-05,
+            "benchmark": -8.713088312761741e-05
+          },
+          {
+            "timestamp": "2020-10-09T10:00:00.000000+00:00",
+            "strategy": 0.0008529809067532312,
+            "benchmark": 0.0021436064992661485
+          },
+          {
+            "timestamp": "2020-10-12T10:00:00.000000+00:00",
+            "strategy": -0.0010393340858608768,
+            "benchmark": -0.002608562535792225
+          },
+          {
+            "timestamp": "2020-10-13T10:00:00.000000+00:00",
+            "strategy": -0.0017201535027916437,
+            "benchmark": -0.00432410308582043
+          },
+          {
+            "timestamp": "2020-10-14T10:00:00.000000+00:00",
+            "strategy": 0.00017370136385541635,
+            "benchmark": 0.00043779053991443995
+          },
+          {
+            "timestamp": "2020-10-15T10:00:00.000000+00:00",
+            "strategy": -0.0006043757653221293,
+            "benchmark": -0.001522844392033984
+          },
+          {
+            "timestamp": "2020-10-16T10:00:00.000000+00:00",
+            "strategy": 0.00027109090798838054,
+            "benchmark": 0.0006836955445619353
+          },
+          {
+            "timestamp": "2020-10-19T10:00:00.000000+00:00",
+            "strategy": -0.003412040048049181,
+            "benchmark": -0.008601670675566941
+          },
+          {
+            "timestamp": "2020-10-20T10:00:00.000000+00:00",
+            "strategy": 0.0007530793642196443,
+            "benchmark": 0.0019084328862679634
+          },
+          {
+            "timestamp": "2020-10-21T10:00:00.000000+00:00",
+            "strategy": -0.0005225782378209809,
+            "benchmark": -0.001322776185889496
+          },
+          {
+            "timestamp": "2020-10-22T10:00:00.000000+00:00",
+            "strategy": 0.0012478721717732455,
+            "benchmark": 0.0031612074001905466
+          },
+          {
+            "timestamp": "2020-10-23T10:00:00.000000+00:00",
+            "strategy": 0.000974773015970376,
+            "benchmark": 0.002464661409346647
+          },
+          {
+            "timestamp": "2020-10-26T10:00:00.000000+00:00",
+            "strategy": 0.00014607356382723147,
+            "benchmark": 0.00036879026825964445
+          },
+          {
+            "timestamp": "2020-10-27T10:00:00.000000+00:00",
+            "strategy": 0.0031366454993020376,
+            "benchmark": 0.007917290227323237
+          },
+          {
+            "timestamp": "2020-10-28T10:00:00.000000+00:00",
+            "strategy": 0.0005199840994203342,
+            "benchmark": 0.0013062803427545955
+          },
+          {
+            "timestamp": "2020-10-29T10:00:00.000000+00:00",
+            "strategy": -0.001455198798140267,
+            "benchmark": -0.0036528133614230907
+          },
+          {
+            "timestamp": "2020-10-30T10:00:00.000000+00:00",
+            "strategy": -0.0005343504788259956,
+            "benchmark": -0.0013442752859142981
+          },
+          {
+            "timestamp": "2020-11-02T10:00:00.000000+00:00",
+            "strategy": -0.000749879292036737,
+            "benchmark": -0.0018880150363520531
+          },
+          {
+            "timestamp": "2020-11-03T10:00:00.000000+00:00",
+            "strategy": 0.0002640444190105118,
+            "benchmark": 0.0006655581706984659
+          },
+          {
+            "timestamp": "2020-11-04T10:00:00.000000+00:00",
+            "strategy": 0.0004168021862518412,
+            "benchmark": 0.0010501823647020014
+          },
+          {
+            "timestamp": "2020-11-05T10:00:00.000000+00:00",
+            "strategy": 0.000812425642407133,
+            "benchmark": 0.002045707245496242
+          },
+          {
+            "timestamp": "2020-11-06T10:00:00.000000+00:00",
+            "strategy": -0.0009227768973447681,
+            "benchmark": -0.0023207145798563866
+          },
+          {
+            "timestamp": "2020-11-09T10:00:00.000000+00:00",
+            "strategy": -0.0009236292010332825,
+            "benchmark": -0.0023261128238010187
+          },
+          {
+            "timestamp": "2020-11-10T10:00:00.000000+00:00",
+            "strategy": 0.0004101090357560011,
+            "benchmark": 0.0010342905125471091
+          },
+          {
+            "timestamp": "2020-11-11T10:00:00.000000+00:00",
+            "strategy": 0.0017717785321529345,
+            "benchmark": 0.0044656199076202885
+          },
+          {
+            "timestamp": "2020-11-12T10:00:00.000000+00:00",
+            "strategy": -0.002711922157175528,
+            "benchmark": -0.006816842431083936
+          },
+          {
+            "timestamp": "2020-11-13T10:00:00.000000+00:00",
+            "strategy": -0.0019055940915506664,
+            "benchmark": -0.004809807716974923
+          },
+          {
+            "timestamp": "2020-11-16T10:00:00.000000+00:00",
+            "strategy": 0.0007246721189420047,
+            "benchmark": 0.001834443769116012
+          },
+          {
+            "timestamp": "2020-11-17T10:00:00.000000+00:00",
+            "strategy": 6.266659755693738e-05,
+            "benchmark": -0.00021127900928208376
+          },
+          {
+            "timestamp": "2020-11-18T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0015320965171290446
+          },
+          {
+            "timestamp": "2020-11-19T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.004518924903103461
+          },
+          {
+            "timestamp": "2020-11-20T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.006406560961837782
+          },
+          {
+            "timestamp": "2020-11-23T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.00234307830878977
+          },
+          {
+            "timestamp": "2020-11-24T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.00033551160264266855
+          },
+          {
+            "timestamp": "2020-11-25T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.001624037613544571
+          },
+          {
+            "timestamp": "2020-11-26T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -8.811980390355245e-05
+          },
+          {
+            "timestamp": "2020-11-27T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.0013042880313782756
+          },
+          {
+            "timestamp": "2020-11-30T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.0031943844200620353
+          },
+          {
+            "timestamp": "2020-12-01T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0012393562698862493
+          },
+          {
+            "timestamp": "2020-12-02T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0013439212101269415
+          },
+          {
+            "timestamp": "2020-12-03T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.010578005111229194
+          },
+          {
+            "timestamp": "2020-12-04T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.0032852237790801375
+          },
+          {
+            "timestamp": "2020-12-07T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": -0.007468713682427741
+          },
+          {
+            "timestamp": "2020-12-08T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0025966256396328102
+          },
+          {
+            "timestamp": "2020-12-09T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.01016580046043547
+          },
+          {
+            "timestamp": "2020-12-10T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.0018836354792193255
+          },
+          {
+            "timestamp": "2020-12-11T10:00:00.000000+00:00",
+            "strategy": 0.0,
+            "benchmark": 0.005657690480390887
+          },
+          {
+            "timestamp": "2020-12-14T10:00:00.000000+00:00",
+            "strategy": -0.002519605247343848,
+            "benchmark": -0.006629860926609776
+          },
+          {
+            "timestamp": "2020-12-15T10:00:00.000000+00:00",
+            "strategy": -0.0014007458419570407,
+            "benchmark": -0.0012023852341832564
+          },
+          {
+            "timestamp": "2020-12-16T10:00:00.000000+00:00",
+            "strategy": -0.0022612032318765074,
+            "benchmark": -0.002442559111293985
+          },
+          {
+            "timestamp": "2020-12-17T10:00:00.000000+00:00",
+            "strategy": 0.016382312814818167,
+            "benchmark": 0.017699444945011855
+          },
+          {
+            "timestamp": "2020-12-18T10:00:00.000000+00:00",
+            "strategy": 0.01949481063071845,
+            "benchmark": 0.02103492726987488
+          },
+          {
+            "timestamp": "2020-12-21T10:00:00.000000+00:00",
+            "strategy": -0.005202317059211703,
+            "benchmark": -0.005604840160924551
+          },
+          {
+            "timestamp": "2020-12-22T10:00:00.000000+00:00",
+            "strategy": 0.03450228636473307,
+            "benchmark": 0.03718690664847846
+          },
+          {
+            "timestamp": "2020-12-23T10:00:00.000000+00:00",
+            "strategy": -0.00012144408040348775,
+            "benchmark": -0.0001305548343278895
+          }
+        ],
+        "metrics": {
+          "observations": 64,
+          "periods_per_year": 252,
+          "risk_free_rate": 0.0,
+          "total_return": 0.06399838599999996,
+          "annualized_return": 0.28163357665796956,
+          "annualized_volatility": 0.08783168227475567,
+          "max_drawdown": 0.010968813694738122,
+          "sharpe": 2.868996633796917,
+          "sortino": 13.962757399831357,
+          "calmar": 25.675846494965334
+        },
+        "benchmark_metrics": {
+          "observations": 64,
+          "periods_per_year": 252,
+          "risk_free_rate": 0.0,
+          "total_return": 0.08384744699999991,
+          "annualized_return": 0.37997950313225987,
+          "annualized_volatility": 0.10891046927177563,
+          "max_drawdown": 0.017773006077197673,
+          "sharpe": 3.011935809210601,
+          "sortino": 8.007979039609548,
+          "calmar": 21.379585506346288
+        },
+        "trade_metrics": {
+          "closed_trades": 3,
+          "win_rate": 1.0,
+          "profit_factor": null,
+          "expectancy": 1363540.6666666667,
+          "mean_trade_duration": 14.0,
+          "turnover": 0.7359557676421646
+        },
+        "benchmark_trade_metrics": {
+          "closed_trades": 0,
+          "win_rate": null,
+          "profit_factor": null,
+          "expectancy": null,
+          "mean_trade_duration": null,
+          "turnover": 0.24436382454097907
+        },
+        "order_counts": {
+          "strategy": 4,
+          "benchmark": 1
+        }
+      },
+      "holdout": {
+        "start": "2020-12-24T10:00:00.000000+00:00",
+        "end": "2021-03-23T10:00:00.000000+00:00",
+        "curve": [
+          {
+            "timestamp": "2020-12-24T10:00:00.000000+00:00",
+            "equity_paise": 1000000000,
+            "benchmark_equity_paise": 1000000000,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-12-25T10:00:00.000000+00:00",
+            "equity_paise": 998712576,
+            "benchmark_equity_paise": 998712576,
+            "drawdown_bps": 12
+          },
+          {
+            "timestamp": "2020-12-28T10:00:00.000000+00:00",
+            "equity_paise": 996919775,
+            "benchmark_equity_paise": 996919775,
+            "drawdown_bps": 30
+          },
+          {
+            "timestamp": "2020-12-29T10:00:00.000000+00:00",
+            "equity_paise": 1012689162,
+            "benchmark_equity_paise": 1012689162,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-12-30T10:00:00.000000+00:00",
+            "equity_paise": 1033782782,
+            "benchmark_equity_paise": 1033782782,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2020-12-31T10:00:00.000000+00:00",
+            "equity_paise": 1028890587,
+            "benchmark_equity_paise": 1028890587,
+            "drawdown_bps": 47
+          },
+          {
+            "timestamp": "2021-01-01T10:00:00.000000+00:00",
+            "equity_paise": 1030364599,
+            "benchmark_equity_paise": 1030364599,
+            "drawdown_bps": 33
+          },
+          {
+            "timestamp": "2021-01-04T10:00:00.000000+00:00",
+            "equity_paise": 1041063893,
+            "benchmark_equity_paise": 1041063893,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2021-01-05T10:00:00.000000+00:00",
+            "equity_paise": 1041457810,
+            "benchmark_equity_paise": 1041457810,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2021-01-06T10:00:00.000000+00:00",
+            "equity_paise": 1032651859,
+            "benchmark_equity_paise": 1032651859,
+            "drawdown_bps": 84
+          },
+          {
+            "timestamp": "2021-01-07T10:00:00.000000+00:00",
+            "equity_paise": 1016336071,
+            "benchmark_equity_paise": 1016336071,
+            "drawdown_bps": 241
+          },
+          {
+            "timestamp": "2021-01-08T10:00:00.000000+00:00",
+            "equity_paise": 1008788113,
+            "benchmark_equity_paise": 1008788113,
+            "drawdown_bps": 313
+          },
+          {
+            "timestamp": "2021-01-11T10:00:00.000000+00:00",
+            "equity_paise": 1012879767,
+            "benchmark_equity_paise": 1012879767,
+            "drawdown_bps": 274
+          },
+          {
+            "timestamp": "2021-01-12T10:00:00.000000+00:00",
+            "equity_paise": 1009601361,
+            "benchmark_equity_paise": 1009601361,
+            "drawdown_bps": 305
+          },
+          {
+            "timestamp": "2021-01-13T10:00:00.000000+00:00",
+            "equity_paise": 1017136612,
+            "benchmark_equity_paise": 1017136612,
+            "drawdown_bps": 233
+          },
+          {
+            "timestamp": "2021-01-14T10:00:00.000000+00:00",
+            "equity_paise": 1011278685,
+            "benchmark_equity_paise": 1011278685,
+            "drawdown_bps": 289
+          },
+          {
+            "timestamp": "2021-01-15T10:00:00.000000+00:00",
+            "equity_paise": 1005992573,
+            "benchmark_equity_paise": 1005992573,
+            "drawdown_bps": 340
+          },
+          {
+            "timestamp": "2021-01-18T10:00:00.000000+00:00",
+            "equity_paise": 1004594803,
+            "benchmark_equity_paise": 1004594803,
+            "drawdown_bps": 353
+          },
+          {
+            "timestamp": "2021-01-19T10:00:00.000000+00:00",
+            "equity_paise": 1011875914,
+            "benchmark_equity_paise": 1011875914,
+            "drawdown_bps": 284
+          },
+          {
+            "timestamp": "2021-01-20T10:00:00.000000+00:00",
+            "equity_paise": 1020605623,
+            "benchmark_equity_paise": 1020605623,
+            "drawdown_bps": 200
+          },
+          {
+            "timestamp": "2021-01-21T10:00:00.000000+00:00",
+            "equity_paise": 1025853614,
+            "benchmark_equity_paise": 1025853614,
+            "drawdown_bps": 149
+          },
+          {
+            "timestamp": "2021-01-22T10:00:00.000000+00:00",
+            "equity_paise": 1026298359,
+            "benchmark_equity_paise": 1026298359,
+            "drawdown_bps": 145
+          },
+          {
+            "timestamp": "2021-01-25T10:00:00.000000+00:00",
+            "equity_paise": 1020529381,
+            "benchmark_equity_paise": 1020529381,
+            "drawdown_bps": 200
+          },
+          {
+            "timestamp": "2021-01-26T10:00:00.000000+00:00",
+            "equity_paise": 1034710393,
+            "benchmark_equity_paise": 1034710393,
+            "drawdown_bps": 64
+          },
+          {
+            "timestamp": "2021-01-27T10:00:00.000000+00:00",
+            "equity_paise": 1042792045,
+            "benchmark_equity_paise": 1042792045,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2021-01-28T10:00:00.000000+00:00",
+            "equity_paise": 1039208671,
+            "benchmark_equity_paise": 1039208671,
+            "drawdown_bps": 34
+          },
+          {
+            "timestamp": "2021-01-29T10:00:00.000000+00:00",
+            "equity_paise": 1044583732,
+            "benchmark_equity_paise": 1044583732,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2021-02-01T10:00:00.000000+00:00",
+            "equity_paise": 1042690389,
+            "benchmark_equity_paise": 1042690389,
+            "drawdown_bps": 18
+          },
+          {
+            "timestamp": "2021-02-02T10:00:00.000000+00:00",
+            "equity_paise": 1031381159,
+            "benchmark_equity_paise": 1031381159,
+            "drawdown_bps": 126
+          },
+          {
+            "timestamp": "2021-02-03T10:00:00.000000+00:00",
+            "equity_paise": 1031686127,
+            "benchmark_equity_paise": 1031686127,
+            "drawdown_bps": 123
+          },
+          {
+            "timestamp": "2021-02-04T10:00:00.000000+00:00",
+            "equity_paise": 1029271797,
+            "benchmark_equity_paise": 1029271797,
+            "drawdown_bps": 146
+          },
+          {
+            "timestamp": "2021-02-05T10:00:00.000000+00:00",
+            "equity_paise": 1031470108,
+            "benchmark_equity_paise": 1031470108,
+            "drawdown_bps": 125
+          },
+          {
+            "timestamp": "2021-02-08T10:00:00.000000+00:00",
+            "equity_paise": 1029627593,
+            "benchmark_equity_paise": 1029627593,
+            "drawdown_bps": 143
+          },
+          {
+            "timestamp": "2021-02-09T10:00:00.000000+00:00",
+            "equity_paise": 1033414279,
+            "benchmark_equity_paise": 1033414279,
+            "drawdown_bps": 106
+          },
+          {
+            "timestamp": "2021-02-10T10:00:00.000000+00:00",
+            "equity_paise": 1042118574,
+            "benchmark_equity_paise": 1042118574,
+            "drawdown_bps": 23
+          },
+          {
+            "timestamp": "2021-02-11T10:00:00.000000+00:00",
+            "equity_paise": 1046515196,
+            "benchmark_equity_paise": 1046515196,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2021-02-12T10:00:00.000000+00:00",
+            "equity_paise": 1034380011,
+            "benchmark_equity_paise": 1034380011,
+            "drawdown_bps": 115
+          },
+          {
+            "timestamp": "2021-02-15T10:00:00.000000+00:00",
+            "equity_paise": 1024722691,
+            "benchmark_equity_paise": 1024722691,
+            "drawdown_bps": 208
+          },
+          {
+            "timestamp": "2021-02-16T10:00:00.000000+00:00",
+            "equity_paise": 1025866321,
+            "benchmark_equity_paise": 1025866321,
+            "drawdown_bps": 197
+          },
+          {
+            "timestamp": "2021-02-17T10:00:00.000000+00:00",
+            "equity_paise": 1009664896,
+            "benchmark_equity_paise": 1009664896,
+            "drawdown_bps": 352
+          },
+          {
+            "timestamp": "2021-02-18T10:00:00.000000+00:00",
+            "equity_paise": 1010401902,
+            "benchmark_equity_paise": 1010401902,
+            "drawdown_bps": 345
+          },
+          {
+            "timestamp": "2021-02-19T10:00:00.000000+00:00",
+            "equity_paise": 1009715724,
+            "benchmark_equity_paise": 1009715724,
+            "drawdown_bps": 351
+          },
+          {
+            "timestamp": "2021-02-22T10:00:00.000000+00:00",
+            "equity_paise": 1032181700,
+            "benchmark_equity_paise": 1032181700,
+            "drawdown_bps": 136
+          },
+          {
+            "timestamp": "2021-02-23T10:00:00.000000+00:00",
+            "equity_paise": 1039996505,
+            "benchmark_equity_paise": 1039996505,
+            "drawdown_bps": 62
+          },
+          {
+            "timestamp": "2021-02-24T10:00:00.000000+00:00",
+            "equity_paise": 1058879107,
+            "benchmark_equity_paise": 1058879107,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2021-02-25T10:00:00.000000+00:00",
+            "equity_paise": 1060060858,
+            "benchmark_equity_paise": 1060060858,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2021-02-26T10:00:00.000000+00:00",
+            "equity_paise": 1070861808,
+            "benchmark_equity_paise": 1070861808,
+            "drawdown_bps": 0
+          },
+          {
+            "timestamp": "2021-03-01T10:00:00.000000+00:00",
+            "equity_paise": 1056922229,
+            "benchmark_equity_paise": 1056922229,
+            "drawdown_bps": 130
+          },
+          {
+            "timestamp": "2021-03-02T10:00:00.000000+00:00",
+            "equity_paise": 1058879107,
+            "benchmark_equity_paise": 1058879107,
+            "drawdown_bps": 111
+          },
+          {
+            "timestamp": "2021-03-03T10:00:00.000000+00:00",
+            "equity_paise": 1062055857,
+            "benchmark_equity_paise": 1062055857,
+            "drawdown_bps": 82
+          },
+          {
+            "timestamp": "2021-03-04T10:00:00.000000+00:00",
+            "equity_paise": 1043287618,
+            "benchmark_equity_paise": 1043287618,
+            "drawdown_bps": 257
+          },
+          {
+            "timestamp": "2021-03-05T10:00:00.000000+00:00",
+            "equity_paise": 1061789010,
+            "benchmark_equity_paise": 1061789010,
+            "drawdown_bps": 84
+          },
+          {
+            "timestamp": "2021-03-08T10:00:00.000000+00:00",
+            "equity_paise": 1069438624,
+            "benchmark_equity_paise": 1069438624,
+            "drawdown_bps": 13
+          },
+          {
+            "timestamp": "2021-03-09T10:00:00.000000+00:00",
+            "equity_paise": 1055359268,
+            "benchmark_equity_paise": 1055359268,
+            "drawdown_bps": 144
+          },
+          {
+            "timestamp": "2021-03-10T10:00:00.000000+00:00",
+            "equity_paise": 1064609964,
+            "benchmark_equity_paise": 1064609964,
+            "drawdown_bps": 58
+          },
+          {
+            "timestamp": "2021-03-11T10:00:00.000000+00:00",
+            "equity_paise": 1060340412,
+            "benchmark_equity_paise": 1060340412,
+            "drawdown_bps": 98
+          },
+          {
+            "timestamp": "2021-03-12T10:00:00.000000+00:00",
+            "equity_paise": 1051597996,
+            "benchmark_equity_paise": 1051597996,
+            "drawdown_bps": 179
+          },
+          {
+            "timestamp": "2021-03-15T10:00:00.000000+00:00",
+            "equity_paise": 1056439363,
+            "benchmark_equity_paise": 1056439363,
+            "drawdown_bps": 134
+          },
+          {
+            "timestamp": "2021-03-16T10:00:00.000000+00:00",
+            "equity_paise": 1056490191,
+            "benchmark_equity_paise": 1056490191,
+            "drawdown_bps": 134
+          },
+          {
+            "timestamp": "2021-03-17T10:00:00.000000+00:00",
+            "equity_paise": 1035638004,
+            "benchmark_equity_paise": 1035638004,
+            "drawdown_bps": 328
+          },
+          {
+            "timestamp": "2021-03-18T10:00:00.000000+00:00",
+            "equity_paise": 1035968386,
+            "benchmark_equity_paise": 1035968386,
+            "drawdown_bps": 325
+          },
+          {
+            "timestamp": "2021-03-19T10:00:00.000000+00:00",
+            "equity_paise": 1032855171,
+            "benchmark_equity_paise": 1032855171,
+            "drawdown_bps": 354
+          },
+          {
+            "timestamp": "2021-03-22T10:00:00.000000+00:00",
+            "equity_paise": 1049361564,
+            "benchmark_equity_paise": 1049361564,
+            "drawdown_bps": 200
+          },
+          {
+            "timestamp": "2021-03-23T10:00:00.000000+00:00",
+            "equity_paise": 1049399685,
+            "benchmark_equity_paise": 1049399685,
+            "drawdown_bps": 200
+          }
+        ],
+        "returns": [
+          {
+            "timestamp": "2020-12-25T10:00:00.000000+00:00",
+            "strategy": -0.001287424000000037,
+            "benchmark": -0.001287424000000037
+          },
+          {
+            "timestamp": "2020-12-28T10:00:00.000000+00:00",
+            "strategy": -0.0017951120703620926,
+            "benchmark": -0.0017951120703620926
+          },
+          {
+            "timestamp": "2020-12-29T10:00:00.000000+00:00",
+            "strategy": 0.01581811033891878,
+            "benchmark": 0.01581811033891878
+          },
+          {
+            "timestamp": "2020-12-30T10:00:00.000000+00:00",
+            "strategy": 0.020829313467067623,
+            "benchmark": 0.020829313467067623
+          },
+          {
+            "timestamp": "2020-12-31T10:00:00.000000+00:00",
+            "strategy": -0.004732323932243654,
+            "benchmark": -0.004732323932243654
+          },
+          {
+            "timestamp": "2021-01-01T10:00:00.000000+00:00",
+            "strategy": 0.0014326226895493566,
+            "benchmark": 0.0014326226895493566
+          },
+          {
+            "timestamp": "2021-01-04T10:00:00.000000+00:00",
+            "strategy": 0.010383988357503648,
+            "benchmark": 0.010383988357503648
+          },
+          {
+            "timestamp": "2021-01-05T10:00:00.000000+00:00",
+            "strategy": 0.00037837927397976756,
+            "benchmark": 0.00037837927397976756
+          },
+          {
+            "timestamp": "2021-01-06T10:00:00.000000+00:00",
+            "strategy": -0.008455408289655075,
+            "benchmark": -0.008455408289655075
+          },
+          {
+            "timestamp": "2021-01-07T10:00:00.000000+00:00",
+            "strategy": -0.01579989214932498,
+            "benchmark": -0.01579989214932498
+          },
+          {
+            "timestamp": "2021-01-08T10:00:00.000000+00:00",
+            "strategy": -0.007426635947864524,
+            "benchmark": -0.007426635947864524
+          },
+          {
+            "timestamp": "2021-01-11T10:00:00.000000+00:00",
+            "strategy": 0.00405600933166439,
+            "benchmark": 0.00405600933166439
+          },
+          {
+            "timestamp": "2021-01-12T10:00:00.000000+00:00",
+            "strategy": -0.0032367178285238607,
+            "benchmark": -0.0032367178285238607
+          },
+          {
+            "timestamp": "2021-01-13T10:00:00.000000+00:00",
+            "strategy": 0.007463590374458651,
+            "benchmark": 0.007463590374458651
+          },
+          {
+            "timestamp": "2021-01-14T10:00:00.000000+00:00",
+            "strategy": -0.005759233254303497,
+            "benchmark": -0.005759233254303497
+          },
+          {
+            "timestamp": "2021-01-15T10:00:00.000000+00:00",
+            "strategy": -0.005227156547851108,
+            "benchmark": -0.005227156547851108
+          },
+          {
+            "timestamp": "2021-01-18T10:00:00.000000+00:00",
+            "strategy": -0.0013894436574533042,
+            "benchmark": -0.0013894436574533042
+          },
+          {
+            "timestamp": "2021-01-19T10:00:00.000000+00:00",
+            "strategy": 0.007247808746627671,
+            "benchmark": 0.007247808746627671
+          },
+          {
+            "timestamp": "2021-01-20T10:00:00.000000+00:00",
+            "strategy": 0.00862725249135643,
+            "benchmark": 0.00862725249135643
+          },
+          {
+            "timestamp": "2021-01-21T10:00:00.000000+00:00",
+            "strategy": 0.005142036141809525,
+            "benchmark": 0.005142036141809525
+          },
+          {
+            "timestamp": "2021-01-22T10:00:00.000000+00:00",
+            "strategy": 0.00043353651430422246,
+            "benchmark": 0.00043353651430422246
+          },
+          {
+            "timestamp": "2021-01-25T10:00:00.000000+00:00",
+            "strategy": -0.005621150954212895,
+            "benchmark": -0.005621150954212895
+          },
+          {
+            "timestamp": "2021-01-26T10:00:00.000000+00:00",
+            "strategy": 0.013895741037954545,
+            "benchmark": 0.013895741037954545
+          },
+          {
+            "timestamp": "2021-01-27T10:00:00.000000+00:00",
+            "strategy": 0.007810544916407425,
+            "benchmark": 0.007810544916407425
+          },
+          {
+            "timestamp": "2021-01-28T10:00:00.000000+00:00",
+            "strategy": -0.0034363265592421977,
+            "benchmark": -0.0034363265592421977
+          },
+          {
+            "timestamp": "2021-01-29T10:00:00.000000+00:00",
+            "strategy": 0.005172263425042178,
+            "benchmark": 0.005172263425042178
+          },
+          {
+            "timestamp": "2021-02-01T10:00:00.000000+00:00",
+            "strategy": -0.001812533492528079,
+            "benchmark": -0.001812533492528079
+          },
+          {
+            "timestamp": "2021-02-02T10:00:00.000000+00:00",
+            "strategy": -0.010846201441298553,
+            "benchmark": -0.010846201441298553
+          },
+          {
+            "timestamp": "2021-02-03T10:00:00.000000+00:00",
+            "strategy": 0.00029568893840914434,
+            "benchmark": 0.00029568893840914434
+          },
+          {
+            "timestamp": "2021-02-04T10:00:00.000000+00:00",
+            "strategy": -0.00234017879742221,
+            "benchmark": -0.00234017879742221
+          },
+          {
+            "timestamp": "2021-02-05T10:00:00.000000+00:00",
+            "strategy": 0.002135792515064905,
+            "benchmark": 0.002135792515064905
+          },
+          {
+            "timestamp": "2021-02-08T10:00:00.000000+00:00",
+            "strategy": -0.0017862999477247232,
+            "benchmark": -0.0017862999477247232
+          },
+          {
+            "timestamp": "2021-02-09T10:00:00.000000+00:00",
+            "strategy": 0.0036777238933223266,
+            "benchmark": 0.0036777238933223266
+          },
+          {
+            "timestamp": "2021-02-10T10:00:00.000000+00:00",
+            "strategy": 0.008422851490326622,
+            "benchmark": 0.008422851490326622
+          },
+          {
+            "timestamp": "2021-02-11T10:00:00.000000+00:00",
+            "strategy": 0.004218926818590596,
+            "benchmark": 0.004218926818590596
+          },
+          {
+            "timestamp": "2021-02-12T10:00:00.000000+00:00",
+            "strategy": -0.011595803908422186,
+            "benchmark": -0.011595803908422186
+          },
+          {
+            "timestamp": "2021-02-15T10:00:00.000000+00:00",
+            "strategy": -0.009336336643496868,
+            "benchmark": -0.009336336643496868
+          },
+          {
+            "timestamp": "2021-02-16T10:00:00.000000+00:00",
+            "strategy": 0.0011160385244166626,
+            "benchmark": 0.0011160385244166626
+          },
+          {
+            "timestamp": "2021-02-17T10:00:00.000000+00:00",
+            "strategy": -0.015792920255152776,
+            "benchmark": -0.015792920255152776
+          },
+          {
+            "timestamp": "2021-02-18T10:00:00.000000+00:00",
+            "strategy": 0.0007299510985474544,
+            "benchmark": 0.0007299510985474544
+          },
+          {
+            "timestamp": "2021-02-19T10:00:00.000000+00:00",
+            "strategy": -0.0006791139235207133,
+            "benchmark": -0.0006791139235207133
+          },
+          {
+            "timestamp": "2021-02-22T10:00:00.000000+00:00",
+            "strategy": 0.022249803054468442,
+            "benchmark": 0.022249803054468442
+          },
+          {
+            "timestamp": "2021-02-23T10:00:00.000000+00:00",
+            "strategy": 0.007571152443411888,
+            "benchmark": 0.007571152443411888
+          },
+          {
+            "timestamp": "2021-02-24T10:00:00.000000+00:00",
+            "strategy": 0.01815640909293248,
+            "benchmark": 0.01815640909293248
+          },
+          {
+            "timestamp": "2021-02-25T10:00:00.000000+00:00",
+            "strategy": 0.0011160395858107464,
+            "benchmark": 0.0011160395858107464
+          },
+          {
+            "timestamp": "2021-02-26T10:00:00.000000+00:00",
+            "strategy": 0.010188990489072403,
+            "benchmark": 0.010188990489072403
+          },
+          {
+            "timestamp": "2021-03-01T10:00:00.000000+00:00",
+            "strategy": -0.013017159539973067,
+            "benchmark": -0.013017159539973067
+          },
+          {
+            "timestamp": "2021-03-02T10:00:00.000000+00:00",
+            "strategy": 0.0018514872204471455,
+            "benchmark": 0.0018514872204471455
+          },
+          {
+            "timestamp": "2021-03-03T10:00:00.000000+00:00",
+            "strategy": 0.0030001064134699273,
+            "benchmark": 0.0030001064134699273
+          },
+          {
+            "timestamp": "2021-03-04T10:00:00.000000+00:00",
+            "strategy": -0.017671611974359624,
+            "benchmark": -0.017671611974359624
+          },
+          {
+            "timestamp": "2021-03-05T10:00:00.000000+00:00",
+            "strategy": 0.01773374061073163,
+            "benchmark": 0.01773374061073163
+          },
+          {
+            "timestamp": "2021-03-08T10:00:00.000000+00:00",
+            "strategy": 0.007204457691646349,
+            "benchmark": 0.007204457691646349
+          },
+          {
+            "timestamp": "2021-03-09T10:00:00.000000+00:00",
+            "strategy": -0.013165183755323162,
+            "benchmark": -0.013165183755323162
+          },
+          {
+            "timestamp": "2021-03-10T10:00:00.000000+00:00",
+            "strategy": 0.008765447256203984,
+            "benchmark": 0.008765447256203984
+          },
+          {
+            "timestamp": "2021-03-11T10:00:00.000000+00:00",
+            "strategy": -0.004010437760659569,
+            "benchmark": -0.004010437760659569
+          },
+          {
+            "timestamp": "2021-03-12T10:00:00.000000+00:00",
+            "strategy": -0.008244914464318298,
+            "benchmark": -0.008244914464318298
+          },
+          {
+            "timestamp": "2021-03-15T10:00:00.000000+00:00",
+            "strategy": 0.00460381915752528,
+            "benchmark": 0.00460381915752528
+          },
+          {
+            "timestamp": "2021-03-16T10:00:00.000000+00:00",
+            "strategy": 4.811255788084168e-05,
+            "benchmark": 4.811255788084168e-05
+          },
+          {
+            "timestamp": "2021-03-17T10:00:00.000000+00:00",
+            "strategy": -0.01973722726215066,
+            "benchmark": -0.01973722726215066
+          },
+          {
+            "timestamp": "2021-03-18T10:00:00.000000+00:00",
+            "strategy": 0.0003190130129677726,
+            "benchmark": 0.0003190130129677726
+          },
+          {
+            "timestamp": "2021-03-19T10:00:00.000000+00:00",
+            "strategy": -0.00300512548652232,
+            "benchmark": -0.00300512548652232
+          },
+          {
+            "timestamp": "2021-03-22T10:00:00.000000+00:00",
+            "strategy": 0.015981323871398834,
+            "benchmark": 0.015981323871398834
+          },
+          {
+            "timestamp": "2021-03-23T10:00:00.000000+00:00",
+            "strategy": 3.632780283546744e-05,
+            "benchmark": 3.632780283546744e-05
+          }
+        ],
+        "metrics": {
+          "observations": 64,
+          "periods_per_year": 252,
+          "risk_free_rate": 0.0,
+          "total_return": 0.049399685000000026,
+          "annualized_return": 0.21272887438513163,
+          "annualized_volatility": 0.14741235781536266,
+          "max_drawdown": 0.03549163553697299,
+          "sharpe": 1.3813367496903257,
+          "sortino": 2.1422839953831367,
+          "calmar": 5.993774904048134
+        },
+        "benchmark_metrics": {
+          "observations": 64,
+          "periods_per_year": 252,
+          "risk_free_rate": 0.0,
+          "total_return": 0.049399685000000026,
+          "annualized_return": 0.21272887438513163,
+          "annualized_volatility": 0.14741235781536266,
+          "max_drawdown": 0.03549163553697299,
+          "sharpe": 1.3813367496903257,
+          "sortino": 2.1422839953831367,
+          "calmar": 5.993774904048134
+        },
+        "trade_metrics": {
+          "closed_trades": 0,
+          "win_rate": null,
+          "profit_factor": null,
+          "expectancy": null,
+          "mean_trade_duration": null,
+          "turnover": 0.23674620722670858
+        },
+        "benchmark_trade_metrics": {
+          "closed_trades": 0,
+          "win_rate": null,
+          "profit_factor": null,
+          "expectancy": null,
+          "mean_trade_duration": null,
+          "turnover": 0.23674620722670858
+        },
+        "order_counts": {
+          "strategy": 1,
+          "benchmark": 1
+        }
+      }
+    },
+    "trades": [
+      {
+        "id": 1,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-01-02T10:00:00.000000+00:00",
+        "quantity": 8893,
+        "price_paise": 10028,
+        "fee_paise": 53358,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "train",
+        "role": "benchmark"
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-01-03T10:00:00.000000+00:00",
+        "quantity": 5101,
+        "price_paise": 10011,
+        "fee_paise": 30606,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "train",
+        "role": "benchmark"
+      },
+      {
+        "id": 3,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-01-06T10:00:00.000000+00:00",
+        "quantity": 10415,
+        "price_paise": 10017,
+        "fee_paise": 62490,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "train",
+        "role": "benchmark"
+      },
+      {
+        "id": 1,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-02-12T10:00:00.000000+00:00",
+        "quantity": 4941,
+        "price_paise": 10444,
+        "fee_paise": 29646,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "train",
+        "role": "strategy"
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-02-13T10:00:00.000000+00:00",
+        "quantity": 9038,
+        "price_paise": 10547,
+        "fee_paise": 54228,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "train",
+        "role": "strategy"
+      },
+      {
+        "id": 3,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-02-14T10:00:00.000000+00:00",
+        "quantity": 7416,
+        "price_paise": 10523,
+        "fee_paise": 44496,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "train",
+        "role": "strategy"
+      },
+      {
+        "id": 4,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-02-17T10:00:00.000000+00:00",
+        "quantity": 2108,
+        "price_paise": 10406,
+        "fee_paise": 12648,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "train",
+        "role": "strategy"
+      },
+      {
+        "id": 5,
+        "order_id": 2,
+        "symbol": "MOS-50",
+        "timestamp": "2020-08-11T10:00:00.000000+00:00",
+        "quantity": 13476,
+        "price_paise": 12734,
+        "fee_paise": 94332,
+        "realized_pnl_paise": 29861102,
+        "side": "sell",
+        "segment": "train",
+        "role": "strategy"
+      },
+      {
+        "id": 6,
+        "order_id": 2,
+        "symbol": "MOS-50",
+        "timestamp": "2020-08-12T10:00:00.000000+00:00",
+        "quantity": 10027,
+        "price_paise": 12757,
+        "fee_paise": 70189,
+        "realized_pnl_paise": 22449176,
+        "side": "sell",
+        "segment": "train",
+        "role": "strategy"
+      },
+      {
+        "id": 7,
+        "order_id": 3,
+        "symbol": "MOS-50",
+        "timestamp": "2020-08-21T10:00:00.000000+00:00",
+        "quantity": 14871,
+        "price_paise": 13507,
+        "fee_paise": 104097,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "train",
+        "role": "strategy"
+      },
+      {
+        "id": 8,
+        "order_id": 3,
+        "symbol": "MOS-50",
+        "timestamp": "2020-08-24T10:00:00.000000+00:00",
+        "quantity": 4170,
+        "price_paise": 13877,
+        "fee_paise": 29190,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "train",
+        "role": "strategy"
+      },
+      {
+        "id": 1,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-09-28T10:00:00.000000+00:00",
+        "quantity": 7535,
+        "price_paise": 13844,
+        "fee_paise": 52745,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "validation",
+        "role": "benchmark"
+      },
+      {
+        "id": 1,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-09-28T10:00:00.000000+00:00",
+        "quantity": 7535,
+        "price_paise": 13844,
+        "fee_paise": 52745,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "validation",
+        "role": "strategy"
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-09-29T10:00:00.000000+00:00",
+        "quantity": 5558,
+        "price_paise": 14164,
+        "fee_paise": 44464,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "validation",
+        "role": "benchmark"
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-09-29T10:00:00.000000+00:00",
+        "quantity": 5558,
+        "price_paise": 14164,
+        "fee_paise": 44464,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "validation",
+        "role": "strategy"
+      },
+      {
+        "id": 3,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-09-30T10:00:00.000000+00:00",
+        "quantity": 3128,
+        "price_paise": 13940,
+        "fee_paise": 21896,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "validation",
+        "role": "benchmark"
+      },
+      {
+        "id": 3,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-09-30T10:00:00.000000+00:00",
+        "quantity": 3128,
+        "price_paise": 13940,
+        "fee_paise": 21896,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "validation",
+        "role": "strategy"
+      },
+      {
+        "id": 4,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-10-01T10:00:00.000000+00:00",
+        "quantity": 1469,
+        "price_paise": 14076,
+        "fee_paise": 11752,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "validation",
+        "role": "benchmark"
+      },
+      {
+        "id": 4,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-10-01T10:00:00.000000+00:00",
+        "quantity": 1469,
+        "price_paise": 14076,
+        "fee_paise": 11752,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "validation",
+        "role": "strategy"
+      },
+      {
+        "id": 5,
+        "order_id": 2,
+        "symbol": "MOS-50",
+        "timestamp": "2020-10-02T10:00:00.000000+00:00",
+        "quantity": 2749,
+        "price_paise": 14078,
+        "fee_paise": 21992,
+        "realized_pnl_paise": 224929,
+        "side": "sell",
+        "segment": "validation",
+        "role": "strategy"
+      },
+      {
+        "id": 6,
+        "order_id": 2,
+        "symbol": "MOS-50",
+        "timestamp": "2020-10-05T10:00:00.000000+00:00",
+        "quantity": 7950,
+        "price_paise": 14239,
+        "fee_paise": 63600,
+        "realized_pnl_paise": 1930433,
+        "side": "sell",
+        "segment": "validation",
+        "role": "strategy"
+      },
+      {
+        "id": 7,
+        "order_id": 3,
+        "symbol": "MOS-50",
+        "timestamp": "2020-11-17T10:00:00.000000+00:00",
+        "quantity": 6991,
+        "price_paise": 14273,
+        "fee_paise": 55928,
+        "realized_pnl_paise": 1935260,
+        "side": "sell",
+        "segment": "validation",
+        "role": "strategy"
+      },
+      {
+        "id": 8,
+        "order_id": 4,
+        "symbol": "MOS-50",
+        "timestamp": "2020-12-14T10:00:00.000000+00:00",
+        "quantity": 5476,
+        "price_paise": 15299,
+        "fee_paise": 43808,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "validation",
+        "role": "strategy"
+      },
+      {
+        "id": 9,
+        "order_id": 4,
+        "symbol": "MOS-50",
+        "timestamp": "2020-12-15T10:00:00.000000+00:00",
+        "quantity": 10678,
+        "price_paise": 14864,
+        "fee_paise": 85424,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "validation",
+        "role": "strategy"
+      },
+      {
+        "id": 1,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-12-25T10:00:00.000000+00:00",
+        "quantity": 12032,
+        "price_paise": 19269,
+        "fee_paise": 120320,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "holdout",
+        "role": "benchmark"
+      },
+      {
+        "id": 1,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-12-25T10:00:00.000000+00:00",
+        "quantity": 12032,
+        "price_paise": 19269,
+        "fee_paise": 120320,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "holdout",
+        "role": "strategy"
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-12-28T10:00:00.000000+00:00",
+        "quantity": 675,
+        "price_paise": 19126,
+        "fee_paise": 6750,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "holdout",
+        "role": "benchmark"
+      },
+      {
+        "id": 2,
+        "order_id": 1,
+        "symbol": "MOS-50",
+        "timestamp": "2020-12-28T10:00:00.000000+00:00",
+        "quantity": 675,
+        "price_paise": 19126,
+        "fee_paise": 6750,
+        "realized_pnl_paise": 0,
+        "side": "buy",
+        "segment": "holdout",
+        "role": "strategy"
+      }
+    ],
+    "limitations": [
+      "Each segment opens a fresh cash book. Earlier bars can warm indicators.",
+      "Signals use closes and orders can fill from the following bar.",
+      "Both books use matching fee, buying-power and risk rules.",
+      "The benchmark buys once and holds until the segment ends, subject to simulated liquidity and risk.",
+      "Daily volume participation and OHLC fills approximate execution. Open positions end marked to the final close."
+    ],
+    "hypothesis": {
+      "observations": 63,
+      "mean_difference": 0.0,
+      "null_hypothesis": "mean(strategy return - benchmark return) <= 0",
+      "alternative_hypothesis": "mean(strategy return - benchmark return) > 0",
+      "method": "circular moving-block bootstrap on paired excess returns",
+      "inputs": {
+        "block_length": 5,
+        "draws": 4000,
+        "confidence": 0.95,
+        "seed": 42
+      },
+      "status": "degenerate_sample",
+      "p_value": null,
+      "confidence_interval": null,
+      "reject_null": null
+    },
+    "evaluation": "exploratory"
+  },
+  "scenario_backtests": [
+    {
+      "dataset": {
+        "symbol": "MOS-STRESS",
+        "count": 320,
+        "start": "2020-01-01T10:00:00+00:00",
+        "end": "2021-03-23T10:00:00+00:00",
+        "currency": "INR",
+        "timeframe": "1d",
+        "kind": "synthetic",
+        "label": "MOSAIC seeded market generator",
+        "version": "1",
+        "sha256": "2d6fe661478c6b05d5e1d99b2cb7b94ba9137b4a0cecc51e52c03a0a3b7785a6",
+        "metadata": {
+          "seed": 17,
+          "parameters": {
+            "periods": 320,
+            "scenario": "shock",
+            "correlation": 0.5,
+            "initial_price": 100
+          },
+          "calendar": "Illustrative Monday\u2013Friday sessions, independent of exchange holidays",
+          "tradeability": "Fictional instruments and simulated candles"
+        }
+      },
+      "evidence": "synthetic",
+      "run_id": "94ba4aecff45433fa7041153e0b4c642",
+      "parameters": {
+        "fast": 10,
+        "slow": 30,
+        "threshold": 0.02,
+        "volatility_target": 0.15,
+        "train_fraction": 0.6,
+        "validation_fraction": 0.2,
+        "target_buffer_bps": 9800,
+        "risk": {
+          "max_gross_leverage_bps": 10000,
+          "max_position_bps": 2500,
+          "max_drawdown_bps": 2000,
+          "max_order_notional_paise": null,
+          "max_mark_age_days": 5
+        },
+        "execution": {
+          "spread_bps": 4,
+          "slippage_bps": 2,
+          "fee_bps": 5,
+          "participation_bps": 1000,
+          "minimum_quantity": 1
+        }
+      },
+      "metrics": {
+        "observations": 64,
+        "periods_per_year": 252,
+        "risk_free_rate": 0.0,
+        "total_return": 0.007855203000000088,
+        "annualized_return": 0.03179297988894913,
+        "annualized_volatility": 0.040076173617039766,
+        "max_drawdown": 0.01126521113089185,
+        "sharpe": 0.8007312714705282,
+        "sortino": 1.163588159500542,
+        "calmar": 2.82222672256584
+      },
+      "benchmark_metrics": {
+        "observations": 64,
+        "periods_per_year": 252,
+        "risk_free_rate": 0.0,
+        "total_return": 0.011674702000000092,
+        "annualized_return": 0.04752298356333042,
+        "annualized_volatility": 0.04359202669589995,
+        "max_drawdown": 0.01597268608870428,
+        "sharpe": 1.0866112712703433,
+        "sortino": 1.5978940436206648,
+        "calmar": 2.9752656065117433
+      },
+      "hypothesis": {
+        "observations": 63,
+        "mean_difference": -6.0624373369986906e-05,
+        "null_hypothesis": "mean(strategy return - benchmark return) <= 0",
+        "alternative_hypothesis": "mean(strategy return - benchmark return) > 0",
+        "method": "circular moving-block bootstrap on paired excess returns",
+        "inputs": {
+          "block_length": 5,
+          "draws": 4000,
+          "confidence": 0.95,
+          "seed": 42
+        },
+        "status": "computed",
+        "p_value": 0.7510622344413896,
+        "confidence_interval": [
+          -0.00028988037409593376,
+          0.00011990906216488932
+        ],
+        "reject_null": false
+      }
+    },
+    {
+      "dataset": {
+        "symbol": "MOS-BEAR",
+        "count": 320,
+        "start": "2020-01-01T10:00:00+00:00",
+        "end": "2021-03-23T10:00:00+00:00",
+        "currency": "INR",
+        "timeframe": "1d",
+        "kind": "synthetic",
+        "label": "MOSAIC seeded market generator",
+        "version": "1",
+        "sha256": "4c40d228249f3ff5e8d629d17f98f16b0e66a395d132c97fbfff7ef36e6e955d",
+        "metadata": {
+          "seed": 24,
+          "parameters": {
+            "periods": 320,
+            "scenario": "bear",
+            "correlation": 0.5,
+            "initial_price": 100
+          },
+          "calendar": "Illustrative Monday\u2013Friday sessions, independent of exchange holidays",
+          "tradeability": "Fictional instruments and simulated candles"
+        }
+      },
+      "evidence": "synthetic",
+      "run_id": "2ecf4dfcc7514114969f7d0625378ffc",
+      "parameters": {
+        "fast": 10,
+        "slow": 30,
+        "threshold": 0.02,
+        "volatility_target": 0.15,
+        "train_fraction": 0.6,
+        "validation_fraction": 0.2,
+        "target_buffer_bps": 9800,
+        "risk": {
+          "max_gross_leverage_bps": 10000,
+          "max_position_bps": 2500,
+          "max_drawdown_bps": 2000,
+          "max_order_notional_paise": null,
+          "max_mark_age_days": 5
+        },
+        "execution": {
+          "spread_bps": 4,
+          "slippage_bps": 2,
+          "fee_bps": 5,
+          "participation_bps": 1000,
+          "minimum_quantity": 1
+        }
+      },
+      "metrics": {
+        "observations": 64,
+        "periods_per_year": 252,
+        "risk_free_rate": 0.0,
+        "total_return": 0.011199715000000054,
+        "annualized_return": 0.045557096713092694,
+        "annualized_volatility": 0.025284061535581548,
+        "max_drawdown": 0.014138286999999972,
+        "sharpe": 1.774553587606919,
+        "sortino": 3.3471716179196247,
+        "calmar": 3.22225010095585
+      },
+      "benchmark_metrics": {
+        "observations": 64,
+        "periods_per_year": 252,
+        "risk_free_rate": 0.0,
+        "total_return": -0.008391636000000036,
+        "annualized_return": -0.03314638545362114,
+        "annualized_volatility": 0.04652681355861484,
+        "max_drawdown": 0.04106737500000002,
+        "sharpe": -0.7015402748116774,
+        "sortino": -0.9712029332122902,
+        "calmar": -0.8071220878768396
+      },
+      "hypothesis": {
+        "observations": 63,
+        "mean_difference": 0.00030757283998913753,
+        "null_hypothesis": "mean(strategy return - benchmark return) <= 0",
+        "alternative_hypothesis": "mean(strategy return - benchmark return) > 0",
+        "method": "circular moving-block bootstrap on paired excess returns",
+        "inputs": {
+          "block_length": 5,
+          "draws": 4000,
+          "confidence": 0.95,
+          "seed": 42
+        },
+        "status": "computed",
+        "p_value": 0.15821044738815296,
+        "confidence_interval": [
+          -0.00020920905693542442,
+          0.0009345193595863389
+        ],
+        "reject_null": false
+      }
+    }
+  ],
+  "options": {
+    "run_id": "f69850fa8bd94927a3fe7e557ef65ebf",
+    "kind": "options",
+    "evidence": "synthetic",
+    "evidence_kind": "analytical_model_and_synthetic_simulation",
+    "price": 10.450583572185565,
+    "greeks": {
+      "delta": 0.6368306511756191,
+      "gamma": 0.018762017345846895,
+      "theta": -6.414027546438197,
+      "vega": 37.52403469169379,
+      "rho": 53.232481545376345
+    },
+    "put_call_parity": {
+      "call": 10.450583572185565,
+      "put": 5.573526022256971,
+      "discounted_difference": 4.877057549928594,
+      "residual": 0.0
+    },
+    "binomial_price": 10.44059125985946,
+    "binomial_diagnostic": null,
+    "implied_volatility": null,
+    "spot_scenarios": [
+      {
+        "spot_shock": -0.2,
+        "price": 1.859419572812179,
+        "pnl_per_option": -8.591163999373386
+      },
+      {
+        "spot_shock": -0.1,
+        "price": 5.091222078817552,
+        "pnl_per_option": -5.359361493368013
+      },
+      {
+        "spot_shock": 0.1,
+        "price": 17.662953740590453,
+        "pnl_per_option": 7.212370168404888
+      },
+      {
+        "spot_shock": 0.2,
+        "price": 26.16904394684731,
+        "pnl_per_option": 15.718460374661746
+      }
+    ],
+    "monte_carlo": {
+      "price": 10.191202084736755,
+      "standard_error": 0.22981903087869077,
+      "confidence_interval": [
+        9.740765061252622,
+        10.641639108220888
+      ],
+      "convergence": [
+        {
+          "paths": 1000,
+          "price": 9.911979607280376
+        },
+        {
+          "paths": 2000,
+          "price": 9.732903950284037
+        },
+        {
+          "paths": 4000,
+          "price": 10.191202084736755
+        }
+      ]
+    },
+    "inputs": {
+      "spot": 100,
+      "strike": 100,
+      "years": 1,
+      "rate": 0.05,
+      "volatility": 0.2,
+      "dividend_yield": 0,
+      "option_type": "call",
+      "observed_price": null,
+      "steps": 200,
+      "paths": 4000,
+      "seed": 42
+    }
+  },
+  "monte_carlo": {
+    "run_id": "dc4d9965752c47b2a0586c358e806769",
+    "kind": "monte_carlo",
+    "evidence": "synthetic",
+    "evidence_kind": "synthetic_simulation",
+    "mean_terminal_value": 10514333.167227535,
+    "mean_confidence_interval": [
+      10448216.790787658,
+      10580449.543667411
+    ],
+    "loss_var": 1766921.3504122272,
+    "loss_expected_shortfall": 2192243.4779835525,
+    "probability_of_loss": 0.389,
+    "mean_max_drawdown": 0.13129159573722585,
+    "quantile_max_drawdown": 0.23412845597778542,
+    "mean_terminal_value_rebalanced": 10512736.377245568,
+    "path_bands": {
+      "years": [
+        0.0,
+        0.016666666666666666,
+        0.03333333333333333,
+        0.05,
+        0.06666666666666667,
+        0.08333333333333333,
+        0.1,
+        0.11666666666666667,
+        0.13333333333333333,
+        0.15,
+        0.16666666666666666,
+        0.18333333333333332,
+        0.2,
+        0.21666666666666667,
+        0.23333333333333334,
+        0.25,
+        0.26666666666666666,
+        0.2833333333333333,
+        0.3,
+        0.31666666666666665,
+        0.3333333333333333,
+        0.35,
+        0.36666666666666664,
+        0.3833333333333333,
+        0.4,
+        0.4166666666666667,
+        0.43333333333333335,
+        0.45,
+        0.4666666666666667,
+        0.48333333333333334,
+        0.5,
+        0.5166666666666666,
+        0.5333333333333333,
+        0.55,
+        0.5666666666666667,
+        0.5833333333333334,
+        0.6,
+        0.6166666666666667,
+        0.6333333333333333,
+        0.65,
+        0.6666666666666666,
+        0.6833333333333333,
+        0.7,
+        0.7166666666666667,
+        0.7333333333333333,
+        0.75,
+        0.7666666666666666,
+        0.7833333333333333,
+        0.8,
+        0.8166666666666667,
+        0.8333333333333334,
+        0.85,
+        0.8666666666666667,
+        0.8833333333333333,
+        0.9,
+        0.9166666666666666,
+        0.9333333333333333,
+        0.95,
+        0.9666666666666667,
+        0.9833333333333333,
+        1.0
+      ],
+      "lower": [
+        10000000.0,
+        9652111.057327906,
+        9506413.652237307,
+        9408925.929529374,
+        9328644.787812918,
+        9274912.31824878,
+        9219382.028435202,
+        9174422.650440805,
+        9102524.114641786,
+        9073800.008944722,
+        8993124.377334023,
+        8940775.48747258,
+        8905594.91734816,
+        8869326.813697604,
+        8826230.54874509,
+        8788692.485040382,
+        8732324.521775108,
+        8717975.943792414,
+        8698349.845276654,
+        8687390.991383351,
+        8645693.657310912,
+        8644615.751377642,
+        8603816.456729446,
+        8591299.479807027,
+        8554975.735917853,
+        8483919.865347898,
+        8450326.51580067,
+        8420789.345330184,
+        8432055.65577344,
+        8390918.700423328,
+        8347884.579604011,
+        8369285.093959429,
+        8356903.766843411,
+        8332168.536960665,
+        8262889.250252957,
+        8302421.527085858,
+        8270299.861196433,
+        8212969.327286039,
+        8244904.681748245,
+        8211713.2265779255,
+        8178721.994965601,
+        8139707.260255647,
+        8206947.154017527,
+        8183839.445561784,
+        8126463.158158664,
+        8068177.499816451,
+        8109615.794545658,
+        8105595.244895228,
+        8036311.359418371,
+        8018786.886229877,
+        8015996.043083874,
+        8031664.242664949,
+        7992252.22044734,
+        7943785.938123305,
+        7975173.755290627,
+        7954013.403532722,
+        7949206.694128858,
+        7916994.275098957,
+        7916431.491696573,
+        7954088.593804079,
+        7931000.452918064
+      ],
+      "median": [
+        10000000.0,
+        10004280.174926374,
+        10001712.542418294,
+        10007983.504729941,
+        10028904.780880883,
+        10044257.70511689,
+        10042274.666467618,
+        10055324.897019109,
+        10071261.52574876,
+        10072874.957084127,
+        10094828.46926941,
+        10094063.578186832,
+        10094438.009054933,
+        10092030.349991832,
+        10099805.09211066,
+        10097811.77088893,
+        10103979.101836642,
+        10117011.55510938,
+        10133970.100837901,
+        10136654.00298832,
+        10120840.565870006,
+        10151891.594351187,
+        10142075.708837193,
+        10144028.933296038,
+        10146867.577990575,
+        10153431.474330034,
+        10156070.75751161,
+        10148048.534240674,
+        10146119.05631645,
+        10170740.279267214,
+        10192766.190886475,
+        10190213.93374712,
+        10176006.554733172,
+        10190765.020048551,
+        10196835.45282156,
+        10200112.260714049,
+        10210787.228870962,
+        10221434.294547265,
+        10216038.274595315,
+        10232816.50578281,
+        10250786.542550627,
+        10241540.485641282,
+        10268998.751831839,
+        10278015.764321124,
+        10274972.033252021,
+        10301510.26111018,
+        10305539.312349368,
+        10320086.638029715,
+        10316797.991908092,
+        10321546.52137453,
+        10351753.458585758,
+        10356120.092898581,
+        10366971.687234282,
+        10363012.185136907,
+        10377815.433647972,
+        10376781.075283298,
+        10396748.997105736,
+        10393835.3769768,
+        10434545.88389617,
+        10435330.732317735,
+        10428397.026150793
+      ],
+      "upper": [
+        10000000.0,
+        10372334.253389763,
+        10550726.875042833,
+        10692842.265392872,
+        10776920.017916959,
+        10890176.238393331,
+        10972203.786217758,
+        11059716.810644342,
+        11195637.589523673,
+        11216739.139151141,
+        11303825.350714436,
+        11338445.344373118,
+        11401932.306392718,
+        11467469.206357619,
+        11582647.834938994,
+        11628095.905224888,
+        11649659.176357994,
+        11725374.18394556,
+        11834923.460192164,
+        11867183.404942578,
+        11934785.00360043,
+        12003744.636365272,
+        12058160.177146979,
+        12098629.292623227,
+        12087793.59866078,
+        12204520.92889615,
+        12261329.492970891,
+        12214955.04587446,
+        12340988.569746912,
+        12372786.567216376,
+        12438762.45444706,
+        12500392.659268023,
+        12581014.09624264,
+        12651607.321608044,
+        12683787.345849331,
+        12690352.934263334,
+        12791351.756151926,
+        12868264.08781614,
+        12988816.834920043,
+        12948582.072436823,
+        12967160.909793865,
+        13018411.152142616,
+        13072868.355938397,
+        13053196.318752825,
+        13128725.179611938,
+        13191786.297440605,
+        13173803.198035136,
+        13240629.159263115,
+        13402675.274340743,
+        13452330.376562424,
+        13476361.126721479,
+        13430652.823057314,
+        13556388.311543554,
+        13633439.932415435,
+        13613697.311857743,
+        13675237.206911352,
+        13626807.09497237,
+        13769271.603283769,
+        13780096.226674551,
+        13832252.766907522,
+        13925003.588247947
+      ]
+    },
+    "example_paths": [
+      [
+        10000000.0,
+        9809058.889857538,
+        9955389.980175056,
+        10159839.80618314,
+        10193355.97166147,
+        10528100.955587137,
+        10805412.25858175,
+        11026617.285673067,
+        11011850.66255209,
+        11115609.987266801,
+        11237070.028097462,
+        11058714.424356285,
+        10695107.279411048,
+        10735920.348027827,
+        10944393.664022904,
+        10751234.164449286,
+        10642874.685904626,
+        10642936.759116674,
+        10745095.405409139,
+        10649163.827576805,
+        10452082.020605931,
+        10534657.696207235,
+        10711758.354170624,
+        10589398.315132985,
+        11106787.027970718,
+        10978773.200860377,
+        11601830.18941928,
+        11671034.887031095,
+        11683984.470406268,
+        11743578.250146706,
+        11569443.495347492,
+        11318906.235800972,
+        11682585.232517751,
+        11878549.033535771,
+        11494285.936661128,
+        11668260.962391574,
+        12161644.12826848,
+        12364414.403941564,
+        12186805.429901745,
+        12257266.608160231,
+        11901829.527446438,
+        12161382.44690717,
+        12143717.098042114,
+        12001541.333601413,
+        11472030.330936288,
+        11503425.236079715,
+        11773239.52015832,
+        11792403.96410729,
+        12048073.052745216,
+        12728603.946849015,
+        12677979.843472913,
+        12386026.111080104,
+        12932663.209638875,
+        13109252.166344091,
+        13351351.329965193,
+        13671325.465536492,
+        13417104.5419545,
+        13366081.81455141,
+        13355129.794863965,
+        13073794.450670753,
+        13002055.047643906
+      ],
+      [
+        10000000.0,
+        10129678.217705684,
+        10523961.185247969,
+        10378657.500095308,
+        10203809.857307404,
+        10216014.096755285,
+        10118262.885310665,
+        10211139.52413561,
+        10256409.249799492,
+        10588347.918441903,
+        10559532.350565452,
+        10574442.320235442,
+        10486578.660644645,
+        10450968.139318155,
+        10318273.417621566,
+        10218403.719517091,
+        9968785.484778162,
+        9732631.122295102,
+        9757301.651923025,
+        9861852.715779997,
+        9509168.928208549,
+        9775929.956893345,
+        9765166.668888455,
+        9599582.34271871,
+        9634300.947703011,
+        9434649.974716568,
+        9228331.120867383,
+        9003311.43830411,
+        9091297.423589442,
+        9120519.06100789,
+        9090714.256742626,
+        9054580.87372332,
+        9213463.601059064,
+        9142704.720672958,
+        9308814.93704817,
+        9623305.0791847,
+        9539258.834382169,
+        9469356.074349131,
+        9441340.149576433,
+        9619665.075366426,
+        9733338.283817753,
+        9462220.144929118,
+        9361266.46597032,
+        9603785.399825418,
+        9541114.319608182,
+        9392017.095895125,
+        9584644.33976239,
+        9325521.442086428,
+        9372231.377157716,
+        9302472.721107587,
+        9176853.228969174,
+        9024170.648576016,
+        9121280.327039305,
+        9216991.44601971,
+        9376486.87459963,
+        9443087.295709968,
+        9219587.696219504,
+        9196916.011292258,
+        9149161.12543008,
+        9146744.444817813,
+        9039066.402359989
+      ],
+      [
+        10000000.0,
+        9887398.914805334,
+        9761129.784157261,
+        9443681.948440734,
+        9315770.581936972,
+        9098282.772100577,
+        9281275.807949468,
+        9299772.474635966,
+        9127865.725393703,
+        9099996.394771975,
+        9058129.86161714,
+        8969366.189634837,
+        9360158.162143,
+        9231799.326940924,
+        8981471.888030404,
+        8868379.345545176,
+        8659789.103229336,
+        8358976.577534252,
+        8494872.778773904,
+        8280444.458079556,
+        8532675.458733026,
+        8499857.665037058,
+        8374817.202303173,
+        8208361.494656134,
+        8550597.656426795,
+        8534780.35023275,
+        8295574.884015797,
+        8211772.538994703,
+        8450436.002765138,
+        8391311.444307044,
+        8584943.934258498,
+        8540817.44043897,
+        8539920.294078605,
+        8564670.15654451,
+        8456573.93722461,
+        8562789.287831472,
+        8808499.373214263,
+        8802430.781401478,
+        8794753.214665323,
+        8802599.103516124,
+        8800735.494106997,
+        8744259.597262278,
+        8684846.604288517,
+        8443059.931469645,
+        8635563.453795645,
+        8477445.083614174,
+        8399636.700834494,
+        8440757.306249391,
+        8455300.356707927,
+        8476967.138436912,
+        8211464.534670122,
+        8188468.558453627,
+        8123536.339355161,
+        8149025.826873137,
+        8241763.193498883,
+        8326631.335971013,
+        8475863.64247859,
+        8519697.071032388,
+        8260039.207421334,
+        8376027.632255437,
+        8535312.305039816
+      ],
+      [
+        10000000.0,
+        9943388.560170777,
+        10048499.43621281,
+        9909979.073347898,
+        10167210.975898288,
+        10074753.75609488,
+        10016576.462501533,
+        9939121.844145054,
+        9857706.89321905,
+        10288745.78928551,
+        10256285.106695324,
+        10235120.550416252,
+        10368256.701090338,
+        10015705.078493323,
+        10340013.759041168,
+        10476221.051630232,
+        10310418.513972795,
+        10053817.773559464,
+        10130720.857354613,
+        10002690.474627707,
+        9848517.411424795,
+        10312528.009025702,
+        10379330.972558461,
+        10298316.594545137,
+        10003838.341646783,
+        10154634.397787547,
+        10197314.761452902,
+        10522836.182185167,
+        10260539.916022595,
+        10409614.027441528,
+        10633350.036535949,
+        10510171.549938736,
+        10466370.298167886,
+        10573874.513413321,
+        10332914.630984139,
+        10596551.58057124,
+        10669182.786332905,
+        10541914.107602907,
+        10378821.642957697,
+        10530434.355720099,
+        10295289.328590855,
+        10412625.616161868,
+        10399777.883724568,
+        10698660.114088098,
+        10281307.191994084,
+        10036673.136214823,
+        9860480.783518743,
+        9792219.490866033,
+        9797067.915759934,
+        9952603.094536625,
+        9992794.233846249,
+        10077801.892208908,
+        10004333.69073845,
+        9826326.163913999,
+        9885779.250193292,
+        9614474.063893732,
+        9808096.450483097,
+        9752530.931498857,
+        9688972.055386607,
+        9513334.535051249,
+        9707463.570085354
+      ],
+      [
+        10000000.0,
+        9858342.872576363,
+        10114162.300126657,
+        9835519.764957307,
+        10077436.209212378,
+        9964531.042236565,
+        9848690.348924605,
+        10060601.3601701,
+        10019980.179459512,
+        10221002.941031758,
+        9934522.880952854,
+        10070395.785212886,
+        10162661.970097663,
+        10157959.675273111,
+        10306840.475165576,
+        10181632.314603632,
+        10396381.861492217,
+        10572261.52949101,
+        10878594.174492987,
+        10856695.149179343,
+        10849232.827061458,
+        10642660.886372214,
+        10600506.44415944,
+        10624735.225083623,
+        10866039.62773499,
+        10746694.869779076,
+        10922792.104807518,
+        10888939.87792062,
+        10858356.067895861,
+        10646152.945481345,
+        10886984.572419513,
+        11054650.933938697,
+        11282284.895528136,
+        11149121.552768826,
+        11022988.125967575,
+        10929712.47599249,
+        10764306.152666487,
+        10948196.096995832,
+        10743335.494914845,
+        10627972.757229941,
+        10920235.95233185,
+        11055167.608902562,
+        11067863.684014337,
+        10969641.139704252,
+        10846210.613890622,
+        10592681.960714787,
+        10721723.755614668,
+        11254262.674771482,
+        11567573.697698437,
+        11635000.883186243,
+        11494639.790742524,
+        11317147.716945305,
+        11599188.607626712,
+        11645409.802223297,
+        11902408.55702065,
+        11992989.149815494,
+        12146516.52905747,
+        12162236.988012828,
+        11908606.607177364,
+        11827331.174724706,
+        11929818.336942742
+      ],
+      [
+        10000000.0,
+        10093864.160154946,
+        10124956.975962907,
+        9814407.231401874,
+        9868811.208231963,
+        9883782.878008813,
+        9632243.9873122,
+        9837590.39203473,
+        9755999.306959141,
+        9546041.509039227,
+        9465660.40831517,
+        9442775.493769482,
+        9698721.001101784,
+        9819561.089601574,
+        9315627.69035457,
+        9385221.15486908,
+        9186009.517109979,
+        9091033.03959235,
+        9177902.392419588,
+        9282705.57105335,
+        9292842.741000975,
+        9316684.889131885,
+        9069141.023934545,
+        8968890.024676956,
+        8880790.370948292,
+        8771103.825643733,
+        8526291.128485793,
+        8596701.571972465,
+        8914056.73221111,
+        8986434.721998036,
+        8907398.573885577,
+        8924564.574244514,
+        8798435.148996571,
+        8829252.896538293,
+        8762631.115259174,
+        8464673.213669784,
+        8643688.227647735,
+        8784080.869680975,
+        8605228.535055628,
+        8670617.458547438,
+        8600461.532870268,
+        8968257.36665498,
+        8904239.668713868,
+        8843863.821411405,
+        8615732.833093885,
+        8841078.324914599,
+        9095033.810629953,
+        9033998.409962416,
+        8996051.768306408,
+        8711925.210997198,
+        9055483.954754833,
+        8911591.026534792,
+        8971273.579678897,
+        8800886.11306177,
+        8636342.146682551,
+        8653635.510050803,
+        8418530.98376837,
+        8476467.758802578,
+        8808940.385928106,
+        8965696.247107793,
+        9042840.047434099
+      ]
+    ],
+    "return_histogram": {
+      "counts": [
+        2,
+        11,
+        12,
+        57,
+        101,
+        158,
+        180,
+        246,
+        233,
+        225,
+        230,
+        193,
+        127,
+        64,
+        58,
+        43,
+        20,
+        12,
+        12,
+        7,
+        3,
+        5,
+        0,
+        1
+      ],
+      "edges": [
+        -0.3676061718402339,
+        -0.32199857381159713,
+        -0.27639097578296035,
+        -0.23078337775432353,
+        -0.18517577972568675,
+        -0.13956818169704996,
+        -0.09396058366841314,
+        -0.04835298563977636,
+        -0.0027453876111395714,
+        0.042862210417497215,
+        0.088469808446134,
+        0.13407740647477084,
+        0.17968500450340763,
+        0.22529260253204442,
+        0.2709002005606812,
+        0.316507798589318,
+        0.3621153966179548,
+        0.40772299464659156,
+        0.45333059267522835,
+        0.49893819070386514,
+        0.5445457887325019,
+        0.5901533867611387,
+        0.6357609847897756,
+        0.6813685828184124,
+        0.7269761808470492
+      ]
+    },
+    "inputs": {
+      "initial_value": 10000000,
+      "weights": [
+        0.6,
+        0.4
+      ],
+      "drifts": [
+        0.06,
+        0.03
+      ],
+      "volatilities": [
+        0.2,
+        0.12
+      ],
+      "correlation": [
+        [
+          1.0,
+          0.3
+        ],
+        [
+          0.3,
+          1.0
+        ]
+      ],
+      "years": 1,
+      "steps": 60,
+      "paths": 2000,
+      "confidence": 0.95,
+      "seed": 42
+    }
+  }
+}
