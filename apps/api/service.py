@@ -126,13 +126,20 @@ class Desk:
         self.catalog.row_factory = sqlite3.Row
         self.catalog.execute("PRAGMA foreign_keys = ON")
         self.catalog.executescript((ROOT / "apps/api/migrations/002_catalog.sql").read_text())
-        for key, dataset in self.datasets.items():
-            metadata = dataset.as_metadata()
-            self.catalog.execute(
-                "INSERT OR IGNORE INTO datasets VALUES (?, ?)",
-                (self.pinned_key(key), json.dumps(metadata, allow_nan=False)),
-            )
-        self.catalog.commit()
+        with self.catalog:
+            for key, dataset in self.datasets.items():
+                metadata = dataset.as_metadata()
+                pinned = self.pinned_key(key)
+                self.catalog.execute(
+                    "INSERT OR IGNORE INTO datasets VALUES (?, ?)",
+                    (pinned, json.dumps(metadata, allow_nan=False)),
+                )
+                # Earlier snapshots used the candle hash alone. Reuse them only
+                # when both observations and all recorded provenance still match.
+                legacy = f"{key}:{dataset.sha256}"
+                original = self.catalog.execute("SELECT metadata FROM datasets WHERE id = ?", (legacy,)).fetchone()
+                if original and json.loads(original["metadata"]) == metadata:
+                    self.catalog.execute("UPDATE sessions SET dataset_id = ? WHERE dataset_id = ?", (pinned, legacy))
 
     def pinned_key(self, key: str) -> str:
         metadata = self.datasets[key].as_metadata()

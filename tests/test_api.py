@@ -4,6 +4,7 @@ from pathlib import Path
 from time import monotonic
 import csv
 import json
+import sqlite3
 
 import httpx
 import pytest
@@ -65,6 +66,11 @@ async def test_replay_order_integration_persistence_and_origin(tmp_path: Path):
         audited = (await client.get("/api" + path + "/ledger")).json()
         assert next(o for o in audited["orders"] if o["id"] == pending["id"])["status"] == "cancelled"
         assert sum(item["amount_paise"] for item in audited["ledger"]) == audited["account"]["cash_paise"]
+
+    legacy = f"mixed:{opened['dataset']['sha256']}"
+    with sqlite3.connect(tmp_path / "catalog.sqlite3") as database:
+        database.execute("INSERT INTO datasets VALUES (?, ?)", (legacy, json.dumps(opened["dataset"])))
+        database.execute("UPDATE sessions SET dataset_id = ? WHERE id = ?", (legacy, sid))
 
     async with client_for(tmp_path) as client:
         restored = (await client.get("/api" + path)).json()
