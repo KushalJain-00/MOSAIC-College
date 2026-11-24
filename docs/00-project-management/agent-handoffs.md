@@ -42,3 +42,13 @@ The orchestrator implemented the first Fincept-referenced slice in the React cli
 - The app-screen inspector reported zero failures and three dashboard-style warnings for compact labels, independently sized panels, and empty space. The dedicated terminal reserves room for instrument and blotter rows as they arrive and uses separate heights for the quote, ticket, and policy panels. Detailed controls and table data remain legible at the tested viewport sizes.
 
 The simulation rules, two risk checks, and integer-paice accounting continue to run under the existing server contracts. [Web desk](../03-web-technology/desk.md)
+
+## Obsidian shell and desk follow-up
+
+The orchestrator traced the official Fincept Community v4.5.3 Linux binary with REA and checked the exact source tag. The shared shell uses the release’s color roles, compact navigation, and JetBrains Mono. The Trading Desk uses the native screen’s watchlist, chart and blotter, and quote and ticket layout. Browser workflow and source review used separate project-local runtime directories. [Release and source verification](../14-reference-research/fincept-terminal.md#release-and-rea-verification)
+
+- Ran `python -m pytest -q` with 72 passes, `npm --prefix apps/web run typecheck`, `npm --prefix apps/web run build`, and `python scripts/demo.py --output data/runtime/obsidian-review/demo.json` with 12 checks passing on synthetic data.
+- Checked all 13 routes in Chromium. At 1440 × 900 and 1024 × 768, the chart, ticket and blotter fit the viewport. At 390 × 844, the Chart, Ticket and Blotter controls opened their respective panes and Escape returned focus to the mobile navigation control. Ctrl+K opened workspace search and Enter navigated to Risk.
+- In a fresh synthetic replay, the browser switched between stop-limit and market ticket fields. A 25-share order remained accepted and unfilled at bar 64. One step filled it at bar 65 at ₹113.36 per share with a ₹1.50 fee. The next order returned a `kill_switch` rejection and left the fill count at one. Live Markets showed the disconnected state without quote or chart content.
+
+Accepted the shared web shell and Trading Desk under the existing simulation contract. The native workspace suite remains outside the integrated release.

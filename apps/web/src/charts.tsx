@@ -69,7 +69,7 @@ export function PriceChart({ candles, style = 'candles', terminal = false }: {
   const maxTicks = new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
   const formatPrice = (price: number) => Math.abs(price) < 10000 ? maxTicks.format(price) : axis.format(price)
 
-  return <figure className="chart">
+  return <figure className="chart price-chart">
     <figcaption className="chart-reading" id={id + '-reading'} aria-live={keyboard ? 'polite' : 'off'}>
       <strong>{fullDate(point.timestamp)}</strong>
       <span>O {point.open}</span><span>H {point.high}</span><span>L {point.low}</span><span>C {point.close}</span>

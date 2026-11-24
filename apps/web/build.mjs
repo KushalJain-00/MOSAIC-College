@@ -15,4 +15,5 @@ await build({
 })
 await copyFile('index.html', 'dist/index.html')
 await copyFile('node_modules/@fontsource-variable/geist/LICENSE', 'dist/assets/Geist-OFL.txt')
+await copyFile('node_modules/@fontsource-variable/jetbrains-mono/LICENSE', 'dist/assets/JetBrains-Mono-OFL.txt')
 await copyFile('favicon.ico', 'dist/assets/favicon.ico')

@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import type { FormEvent } from 'react'
-import { ArrowUpRight, ChevronDown, CircleDot, Plus, Search, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Plus, Search, ShieldCheck } from 'lucide-react'
 import { api } from './api'
 import type { AuditEvent, Order, SessionSummary, View } from './api'
 import { fullDate } from './charts'
@@ -32,6 +32,9 @@ function Instruments({ view, datasets, busy, perform, onSession }: ReplayDeskPro
   const [attempt, setAttempt] = useState(0)
   const source = view.dataset.kind === 'synthetic' ? 'Synthetic replay' : 'Historical replay'
   const active = datasets.find(dataset => dataset.id === view.replay.dataset_id)
+  const latest = view.candles.at(-1)
+  const previous = view.candles.at(-2)
+  const change = latest && previous ? Number(latest.close) / Number(previous.close) - 1 : null
   const matches = datasets.filter(dataset =>
     (dataset.symbol + ' ' + dataset.kind + ' ' + dataset.label).toLowerCase().includes(query.trim().toLowerCase()))
 
@@ -48,7 +51,7 @@ function Instruments({ view, datasets, busy, perform, onSession }: ReplayDeskPro
   })
   return <section className="instruments-panel panel" data-expanded={expanded}>
     <div className="panel-title">
-      <h2>Instruments</h2>
+      <h2>Watchlist</h2>
       <button className="instrument-drawer-toggle" aria-controls={id} aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
         {view.replay.symbol} <ChevronDown size={14} />
       </button>
@@ -60,16 +63,20 @@ function Instruments({ view, datasets, busy, perform, onSession }: ReplayDeskPro
         <input type="search" aria-label="Find a replay dataset" placeholder="Find a symbol" value={query}
           onChange={event => setQuery(event.target.value)} />
       </label>
-      <ul className="instrument-list">
+      <div className="instrument-columns" aria-hidden="true"><span>Symbol</span><span>Close</span><span>Chg %</span></div>
+      <ul className="instrument-list" aria-label="Replay instruments">
         {matches.map(dataset => {
           const selected = dataset.id === view.replay.dataset_id
-          const label = dataset.kind === 'synthetic' ? 'Synthetic replay' : 'Historical replay'
           return <li key={dataset.id}>
             {selected
-              ? <div className="instrument-row" aria-current="true"><CircleDot size={12} /><span><strong>{dataset.symbol}</strong><small>{label}</small></span><span className="instrument-active">Active</span></div>
-              : <button className="instrument-row" aria-label={'Open replay for ' + dataset.symbol} title="Open a new replay session"
+              ? <div className="instrument-row" aria-current="true" title={`${source} · ${dataset.label}`}>
+                <strong>{dataset.symbol}</strong><span>{latest ? rupees(Number(latest.close)) : '—'}</span>
+                <span className={change === null ? '' : sign(change)}>{change === null ? '—' : (change > 0 ? '+' : '') + percent(change)}</span>
+              </div>
+              : <button className="instrument-row" aria-label={'Open replay for ' + dataset.symbol}
+                title={`${dataset.label} · ${dataset.kind} · ${count(dataset.count)} bars`}
                 disabled={busy || !dataset.id || dataset.count < 2} onClick={() => void open({ dataset })}>
-                <CircleDot size={12} /><span><strong>{dataset.symbol}</strong><small>{label}</small></span><span className="instrument-length">{count(dataset.count)} bars</span>
+                <strong>{dataset.symbol}</strong><span aria-hidden="true">—</span><span aria-hidden="true">—</span>
               </button>}
           </li>
         })}
@@ -100,7 +107,7 @@ function Quote({ view }: { view: View }) {
   const latest = view.candles.at(-1)
   const previous = view.candles.at(-2)
   const change = latest && previous ? Number(latest.close) / Number(previous.close) - 1 : null
-  return <Panel title="Replay quote" tools={<span className="pane-unit">{view.dataset.currency}</span>} className="trade-quote">
+  return <Panel title="Replay quote" tools={<span className="pane-unit">{view.replay.symbol} · {view.dataset.currency}</span>} className="trade-quote">
     {latest ? <>
       <div className="trade-quote-mark">
         <div><small>Last observed close</small><strong>{rupees(Number(latest.close))}</strong></div>
@@ -117,8 +124,13 @@ function Quote({ view }: { view: View }) {
   </Panel>
 }
 
+const orderTypes = [
+  ['market', 'MKT', 'Market'], ['limit', 'LMT', 'Limit'], ['stop', 'STP', 'Stop'], ['stop_limit', 'STL', 'Stop-limit'],
+] as const
+
 function OrderTicket({ view, busy, perform, refresh, onSubmitted }: ReplayDeskProps & { onSubmitted: () => void }) {
   const [orderType, setOrderType] = useState('market')
+  const [side, setSide] = useState<'buy' | 'sell'>('buy')
   const [lastSubmission, setLastSubmission] = useState<Order | null>(null)
   const order = view.orders.find(item => item.id === lastSubmission?.id) ?? lastSubmission
   const unavailable = view.replay.state === 'complete' || view.replay.state === 'error'
@@ -130,7 +142,7 @@ function OrderTicket({ view, busy, perform, refresh, onSubmitted }: ReplayDeskPr
     const fields = new FormData(event.currentTarget)
     void perform(async () => {
       const submitted = await api<Order>('/sessions/' + view.replay.id + '/orders', {
-        side: fields.get('side'), quantity: Number(fields.get('quantity')), order_type: orderType,
+        side, quantity: Number(fields.get('quantity')), order_type: orderType,
         limit_price: fields.get('limit') || null, stop_price: fields.get('stop') || null,
         time_in_force: fields.get('duration'), client_order_id: crypto.randomUUID(),
       })
@@ -145,18 +157,20 @@ function OrderTicket({ view, busy, perform, refresh, onSubmitted }: ReplayDeskPr
     <form className="ticket-form" onSubmit={submit}>
       <fieldset className="side-picker">
         <legend className="visually-hidden">Side</legend>
-        <label><input type="radio" name="side" value="buy" defaultChecked /> Buy</label>
-        <label><input type="radio" name="side" value="sell" /> Sell</label>
+        <label><input type="radio" name="side" value="buy" checked={side === 'buy'} onChange={() => setSide('buy')} /> Buy</label>
+        <label><input type="radio" name="side" value="sell" checked={side === 'sell'} onChange={() => setSide('sell')} /> Sell</label>
+      </fieldset>
+      <fieldset className="side-picker ticket-types">
+        <legend className="visually-hidden">Order type</legend>
+        {orderTypes.map(([type, short, label]) => <label key={type} title={label}>
+          <input type="radio" name="orderType" aria-label={label} checked={orderType === type} onChange={() => setOrderType(type)} />{short}
+        </label>)}
       </fieldset>
       <div className="ticket-fields">
-        <label>Order type<select name="orderType" value={orderType} onChange={event => setOrderType(event.target.value)}>
-          <option value="market">Market</option><option value="limit">Limit</option><option value="stop">Stop</option>
-          <option value="stop_limit">Stop-limit</option>
-        </select></label>
-        <label>Shares<input name="quantity" type="number" required min="1" max="1000000000" step="1" defaultValue="25" /></label>
+        <label className={orderType === 'market' ? 'ticket-wide' : undefined}>Shares<input name="quantity" type="number" required min="1" max="1000000000" step="1" defaultValue="25" /></label>
         {orderType.includes('limit') && <label>Limit (INR)<input name="limit" type="number" required min="0.01" step="0.01" /></label>}
-        {orderType.includes('stop') && <label>Stop (INR)<input name="stop" type="number" required min="0.01" step="0.01" /></label>}
-        <label className="ticket-duration">Time in force<select name="duration">
+        {orderType.includes('stop') && <label className={orderType === 'stop_limit' ? 'ticket-wide' : undefined}>Stop (INR)<input name="stop" type="number" required min="0.01" step="0.01" /></label>}
+        <label className="ticket-wide">Time in force<select name="duration">
           <option value="gtc">Good till canceled</option><option value="day">One replay bar</option>
         </select></label>
       </div>
@@ -164,7 +178,7 @@ function OrderTicket({ view, busy, perform, refresh, onSubmitted }: ReplayDeskPr
         <div><dt>Buying power</dt><dd>{money(view.account.buying_power_paise)}</dd></div>
         <div><dt>Reserved cash</dt><dd>{money(view.account.reserved_cash_paise)}</dd></div>
       </dl>
-      <button className="ticket-submit" disabled={busy || unavailable}>Submit order</button>
+      <button className="ticket-submit" disabled={busy || unavailable}>{side} {view.replay.symbol}</button>
       {order ? <div className={'ticket-feedback ' + orderTone(order.status)} role="status">
         <strong>Order #{order.id} · {words(order.status)}</strong>{feedback && <span>{feedback}</span>}
       </div> : <p className="ticket-hint">{unavailable ? 'This replay has no available next bar.'

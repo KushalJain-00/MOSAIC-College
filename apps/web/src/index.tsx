@@ -8,14 +8,14 @@ import {
 } from './desk'
 import { Backtesting, DataOperations, QuantLab, StrategyLab } from './labs'
 import { KeyValues, Panel, Status } from './ui'
-import { currentWorkspace, ReplayFooter, ReplayToolbar, TerminalNavigation, workspaces } from './terminal'
+import { currentWorkspace, ReplayToolbar, TerminalFooter, TerminalNavigation, WorkspaceTitle } from './terminal'
 import type { ReplayDeskProps, WorkspaceId } from './terminal'
 import { TradingDesk } from './trade'
 import './style.css'
 import './terminal.css'
 
 const themes = [
-  ['midnight', 'Institutional Midnight'], ['white', 'Scientific White'], ['amber', 'Amber Terminal'],
+  ['midnight', 'Obsidian'], ['white', 'Scientific White'], ['amber', 'Amber Terminal'],
   ['ocean', 'Deep Ocean'], ['swiss', 'Swiss Quant'], ['violet', 'Obsidian Violet'], ['industrial', 'Industrial Control'],
   ['mono', 'Monochrome Research'], ['phosphor', 'Phosphor Terminal'],
 ]
@@ -123,7 +123,7 @@ function App() {
     <a className="skip" href="#desk-content" onClick={event => { event.preventDefault(); document.getElementById('desk-content')?.focus() }}>Skip to workspace</a>
     <TerminalNavigation route={route} />
     <main className={trading ? 'workspace trading-workspace' : 'workspace'} id="desk-content" tabIndex={-1}>
-      {showReplay ? <ReplayToolbar route={route} desk={desk} /> : <header className="title-row"><h1>{workspaces[route]}</h1></header>}
+      {showReplay ? <ReplayToolbar route={route} desk={desk} /> : <WorkspaceTitle route={route} />}
       {error && route !== 'live' && <div className="notice error" role="alert">{error}<button className="icon-button" aria-label="Dismiss error" onClick={() => setError('')}><X size={16} /></button></div>}
       {message && route !== 'live' && <div className="notice" role="status">{message}<button className="icon-button" aria-label="Dismiss message" onClick={() => setMessage('')}><X size={16} /></button></div>}
       {route === 'live' ? <Panel title="Feed not connected" className="live-empty">
@@ -135,7 +135,7 @@ function App() {
         : <Panel title="Desk connection"><div className="panel-form"><p>{error ? 'The desk could not connect.' : 'Opening replay session…'}</p>
           {error && <button onClick={() => void initialize()}>Retry connection</button>}</div></Panel>}
     </main>
-    {showReplay && view && <ReplayFooter view={view} />}
+    <TerminalFooter view={showReplay ? view : null} />
   </div>
 }
 
