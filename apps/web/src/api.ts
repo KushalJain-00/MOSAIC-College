@@ -6,7 +6,7 @@ export type Dataset = {
 }
 export type Order = {
   id: number; symbol: string; side: string; quantity: number; order_type: string
-  status: string; submitted_at: string; remaining_quantity: number; reason: string | null
+  status: string; submitted_at: string; filled_quantity: number; remaining_quantity: number; reason: string | null
 }
 export type Fill = { id: number; order_id: number; timestamp: string; side: string; quantity: number; price_paise: number; fee_paise: number }
 export type AuditEvent = { id: number; timestamp: string | null; order_id: number | null; kind: string; detail: Record<string, unknown> }

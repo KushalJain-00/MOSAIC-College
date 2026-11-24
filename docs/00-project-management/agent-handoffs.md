@@ -31,3 +31,14 @@ The project owner selected Fincept as the primary terminal reference and request
 | REF-05 | lean_research | [LEAN source review](../14-reference-research/lean.md) | Make the replay observation cutoff and simulation assumptions explicit. |
 
 The orchestrator checked 293 pinned source URLs and 93 local links against the repository and local clones, then mapped recommendations to the existing React and FastAPI contracts. Baseline validation ran `python -m pytest -q -W ignore::DeprecationWarning` (72 passed), `npm --prefix apps/web run typecheck`, `npm --prefix apps/web run build`, and `python scripts/demo.py --output data/runtime/reference-repos/mosaic-baseline-demo.json` (12 checks passed). The output is synthetic. [Synthesis](../14-reference-research/README.md) · [Terminal redesign and acceptance criteria](../03-web-technology/terminal-redesign.md)
+
+## Terminal shell and Trading Desk implementation
+
+The orchestrator implemented the first Fincept-referenced slice in the React client. The core Trading Desk fits the active instrument, observed price and volume, simulated order ticket, and tabbed blotter into one desktop viewport. The mobile layout separates the chart, ticket, and blotter into reachable views. The Live Markets route has a disconnected-feed state with no quoted or charted replay data.
+
+- Ran `python -m pytest -q -W ignore::DeprecationWarning` (72 passed), `npm --prefix apps/web run typecheck`, `npm --prefix apps/web run build`, and the offline demo (12 of 12 checks passed). The demo used the seed-42 synthetic fixture.
+- In Chromium from a fresh MOS-50 session, the ticket returned an accepted 25-share order at bar 64 with zero filled. Stepping once filled 25 shares at ₹113.36 and booked a ₹1.50 fee. The linked event view showed submission, acceptance, and fill. The downloaded JSON ledger reconciled cash and preserved a second order's kill-switch rejection.
+- Checked the dedicated Trading Desk at 1440 × 900 and 1024 × 768 with chart, ticket, and blotter in the viewport. Checked pane switching, fill columns, and keyboard menu focus at 390 × 844. Verified keyboard chart inspection, session switching and reopen, and all 13 routes including empty Live Markets. No browser errors were reported in this run.
+- The app-screen inspector reported zero failures and three dashboard-style warnings for compact labels, independently sized panels, and empty space. The dedicated terminal reserves room for instrument and blotter rows as they arrive and uses separate heights for the quote, ticket, and policy panels. Detailed controls and table data remain legible at the tested viewport sizes.
+
+The simulation rules, two risk checks, and integer-paice accounting continue to run under the existing server contracts. [Web desk](../03-web-technology/desk.md)

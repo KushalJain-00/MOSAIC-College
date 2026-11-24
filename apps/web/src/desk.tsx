@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react'
-import type { FormEvent } from 'react'
-import { ArrowDownToLine, ArrowUpRight, Pause, Play, SkipForward } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpRight } from 'lucide-react'
 import { api } from './api'
-import type { Dataset, Order, View } from './api'
+import type { Dataset, View } from './api'
 import { date, fullDate, PriceChart } from './charts'
+import { openReplay } from './terminal'
+import type { ReplayDeskProps } from './terminal'
 import { count, describe, download, KeyValues, money, Panel, percent, sign, Status, Table, words } from './ui'
 
 export type Command = (task: () => Promise<unknown>, message?: string) => Promise<void>
 export type DeskProps = { view: View; datasets: Dataset[]; busy: boolean; perform: Command; refresh: () => Promise<void> }
-const open = (order: Order) => ['accepted', 'partially_filled'].includes(order.status)
-const tone = (order: Order) => order.status === 'rejected' ? 'negative' : order.status === 'filled' ? 'positive' : ''
 
 export function EquityStrip({ view }: { view: View }) {
   const a = view.account
@@ -21,18 +20,12 @@ export function EquityStrip({ view }: { view: View }) {
   </section>
 }
 
-export function ReplayControls({ view, datasets, busy, perform, onSession }: DeskProps & {
-  onSession: (view: View) => void
-}) {
+export function ReplaySessionPanel({ view, datasets, busy, perform, onSession }: ReplayDeskProps) {
   const { replay } = view
   const [selected, setSelected] = useState(replay.dataset_id)
-  const [speed, setSpeed] = useState(replay.speed)
-  const pause = replay.state === 'running'
-  const replayAction = (action: string, nextSpeed = speed) => perform(async () => {
-    onSession(await api<View>('/sessions/' + replay.id + '/replay', { action, speed: nextSpeed }))
-  })
+  const dataset = datasets.find(item => item.id === selected)
   return <Panel title="Replay session" meta={replay.id.slice(0, 8).toUpperCase()} tools={
-    <Status tone={pause ? 'positive' : replay.state === 'error' ? 'negative' : ''}>{replay.state}</Status>
+    <Status tone={replay.state === 'running' ? 'positive' : replay.state === 'error' ? 'negative' : ''}>{replay.state}</Status>
   }>
     <div className="replay-body">
       <label>Dataset<select value={selected} onChange={e => setSelected(e.target.value)}>
@@ -42,109 +35,45 @@ export function ReplayControls({ view, datasets, busy, perform, onSession }: Des
         <div><strong>{fullDate(replay.timestamp)}</strong><span>{replay.cursor} / {replay.total} bars</span></div>
         <progress max={replay.total} value={replay.cursor} aria-label="Replay progress" />
       </div>
-      <div className="replay-buttons">
-        <button className="primary" disabled={busy || ['complete', 'error'].includes(replay.state)}
-          onClick={() => void replayAction(pause ? 'pause' : 'start')}>
-          {pause ? <Pause size={15} /> : <Play size={15} />}{pause ? 'Pause replay' : 'Start replay'}
-        </button>
-        <button className="icon-button" aria-label="Step one bar" title="Step one bar"
-          disabled={busy || ['complete', 'error'].includes(replay.state)} onClick={() => void replayAction('step')}><SkipForward size={16} /></button>
-        <select aria-label="Replay speed" value={speed} onChange={e => {
-          const next = Number(e.target.value)
-          setSpeed(next)
-          if (pause) void replayAction('start', next)
-        }}>{[0.5, 1, 2, 4, 8, 16].map(rate => <option key={rate} value={rate}>{rate}×</option>)}</select>
-      </div>
-      <button className="text-button" disabled={busy} onClick={() => void perform(async () => {
-        const dataset = datasets.find(d => d.id === selected)
-        if (pause) await api('/sessions/' + replay.id + '/replay', { action: 'pause', speed })
-        onSession(await api<View>('/sessions', { dataset_id: selected, warmup: Math.min(64, (dataset?.count ?? 320) - 1) }))
-      }, 'Fresh replay session opened.')}>{selected === replay.dataset_id ? 'New session' : 'Load selected dataset'}<ArrowUpRight size={14} /></button>
-      {replay.error && <p role="alert" className="negative">{replay.error}</p>}
+      <button className="text-button" disabled={busy || !dataset || dataset.count < 2} onClick={() => {
+        if (dataset) void perform(() => openReplay(view, onSession, { dataset }), 'Fresh replay session opened.')
+      }}>{selected === replay.dataset_id ? 'New replay' : 'Load selected dataset'}<ArrowUpRight size={14} /></button>
     </div>
   </Panel>
 }
 
-export function MarketPanel({ view }: { view: View }) {
+export function MarketPanel({ view, terminal = false }: { view: View; terminal?: boolean }) {
   const [range, setRange] = useState(Number(localStorage.getItem('mosaic-range')) || 60)
   const [style, setStyle] = useState<'candles' | 'line'>('candles')
   const candles = view.candles.slice(-range)
   const last = candles.at(-1)
   const previous = candles.at(-2)
   const change = last && previous ? Number(last.close) / Number(previous.close) - 1 : null
-  return <Panel title={view.replay.symbol} meta={view.dataset.label + ' · Daily · INR'} tools={
+  return <Panel title={terminal ? 'Price and volume' : view.replay.symbol}
+    meta={terminal ? undefined : view.dataset.label + ' · Daily · INR'} tools={
     <div className="inline-controls"><select aria-label="Chart style" value={style}
       onChange={e => setStyle(e.target.value === 'line' ? 'line' : 'candles')}><option value="candles">Candles</option><option value="line">Line</option></select>
     <select aria-label="Chart range" value={range} onChange={e => { setRange(Number(e.target.value)); localStorage.setItem('mosaic-range', e.target.value) }}>
       {[20, 60, 120].map(n => <option key={n} value={n}>{n} bars</option>)}
     </select></div>
-  } className="market-panel">
-    <div className="quote"><strong>{last ? money(Number(last.close) * 100) : '—'}</strong>
+  } className={terminal ? 'market-panel trade-chart' : 'market-panel'}>
+    {!terminal && <div className="quote"><strong>{last ? money(Number(last.close) * 100) : '—'}</strong>
       {change !== null && <span className={sign(change)}>{change > 0 ? '+' : ''}{percent(change)} <small>prev. close</small></span>}
-    </div>
-    <PriceChart candles={candles} style={style} />
+    </div>}
+    <PriceChart candles={candles} style={style} terminal={terminal} />
   </Panel>
+}
+
+export function PositionsTable({ view, keepHeaders }: { view: View; keepHeaders?: boolean }) {
+  return <Table keepHeaders={keepHeaders} headers={['Instrument', 'Shares', 'Mark', 'Market value', 'Unrealized P&L']}
+    rows={view.account.positions.map(p => [<strong>{p.symbol}</strong>, count(p.quantity), money(p.mark_price_paise),
+      money(p.market_value_paise), <span className={sign(p.unrealized_pnl_paise)}>{money(p.unrealized_pnl_paise)}</span>])}
+    empty="Positions appear here when a simulated order fills." />
 }
 
 export function PositionsPanel({ view }: { view: View }) {
   return <Panel title="Positions" meta={String(view.account.positions.length) + ' open'}>
-    <Table headers={['Instrument', 'Shares', 'Mark', 'Market value', 'Unrealized P&L']}
-      rows={view.account.positions.map(p => [<strong>{p.symbol}</strong>, count(p.quantity), money(p.mark_price_paise),
-        money(p.market_value_paise), <span className={sign(p.unrealized_pnl_paise)}>{money(p.unrealized_pnl_paise)}</span>])}
-      empty="Positions appear here when a simulated order fills." />
-  </Panel>
-}
-
-export function OrderPanel({ view, busy, perform, refresh }: DeskProps) {
-  const [orderType, setType] = useState('market')
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const fields = new FormData(event.currentTarget)
-    void perform(async () => {
-      await api('/sessions/' + view.replay.id + '/orders', {
-        side: fields.get('side'), quantity: Number(fields.get('quantity')), order_type: orderType,
-        limit_price: fields.get('limit') || null, stop_price: fields.get('stop') || null,
-        time_in_force: fields.get('duration'), client_order_id: crypto.randomUUID(),
-      })
-      await refresh()
-    })
-  }
-  return <Panel title="Simulated order" meta={view.replay.symbol}>
-    <form className="panel-form" onSubmit={submit}>
-      <div className="form-grid"><label>Side<select name="side"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
-        <label>Shares<input name="quantity" type="number" required min="1" step="1" defaultValue="25" /></label></div>
-      <label>Order type<select name="orderType" value={orderType} onChange={e => setType(e.target.value)}>
-        <option value="market">Market</option><option value="limit">Limit</option><option value="stop">Stop</option><option value="stop_limit">Stop-limit</option>
-      </select></label>
-      {orderType.includes('limit') && <label>Limit price (INR)<input name="limit" type="number" required min="0.01" step="0.01" /></label>}
-      {orderType.includes('stop') && <label>Stop price (INR)<input name="stop" type="number" required min="0.01" step="0.01" /></label>}
-      <label>Time in force<select name="duration"><option value="gtc">Good till canceled</option><option value="day">One replay bar</option></select></label>
-      <button className="primary" disabled={busy || ['complete', 'error'].includes(view.replay.state)}>Submit order</button>
-      <p className="hint">Eligible on the next bar. Every order passes pre-trade and fill-time risk.</p>
-    </form>
-  </Panel>
-}
-
-export function OrderHistory({ view, busy, perform, refresh }: DeskProps) {
-  const [filter, setFilter] = useState('all')
-  const orders = [...view.orders].reverse().filter(order => filter === 'all' || (filter === 'open' ? open(order) : order.status === filter))
-  return <Panel title="Orders" tools={<select aria-label="Filter orders" value={filter} onChange={e => setFilter(e.target.value)}>
-    {['all', 'open', 'filled', 'rejected', 'cancelled', 'expired'].map(value => <option key={value}>{value}</option>)}</select>}>
-    <Table headers={['Order', 'Side', 'Quantity', 'Status', 'Decision', 'Action']}
-      rows={orders.map(order => ['#' + order.id + ' · ' + words(order.order_type), words(order.side), count(order.quantity),
-        <Status tone={tone(order)}>{words(order.status)}</Status>, order.reason ? words(order.reason) : '—',
-        open(order) ? <button className="text-button" disabled={busy} onClick={() => void perform(async () => {
-          await api('/sessions/' + view.replay.id + '/orders/' + order.id + '/cancel', {}); await refresh()
-        }, 'Order canceled.')}>Cancel</button> : '—'])}
-      empty="No orders match this filter." />
-  </Panel>
-}
-
-export function FillHistory({ view }: { view: View }) {
-  return <Panel title="Fills" meta="Simulated trade journal">
-    <Table headers={['Order', 'Date', 'Side', 'Shares', 'Price', 'Fee']} rows={[...view.fills].reverse().map(fill => [
-      '#' + fill.order_id, date(fill.timestamp), fill.side, count(fill.quantity), money(fill.price_paise), money(fill.fee_paise),
-    ])} empty="No executions in this replay." />
+    <PositionsTable view={view} />
   </Panel>
 }
 
@@ -237,8 +166,8 @@ export function MarketExplorer({ view, perform }: DeskProps) {
   </div>
 }
 
-export function ExportLedger({ view, perform }: DeskProps) {
-  return <button onClick={() => void perform(async () => download('ledger-' + view.replay.id, await api('/sessions/' + view.replay.id + '/ledger')))}>
+export function ExportLedger({ view, busy, perform }: DeskProps) {
+  return <button disabled={busy} onClick={() => void perform(async () => download('ledger-' + view.replay.id, await api('/sessions/' + view.replay.id + '/ledger')))}>
     <ArrowDownToLine size={15} /> Export ledger
   </button>
 }

@@ -34,10 +34,12 @@ export function KeyValues({ items }: { items: [ReactNode, ReactNode][] }) {
   return <dl className="key-values">{items.map(([label, value], i) => <div key={i}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
 }
 
-export function Table({ headers, rows, empty }: { headers: string[]; rows: ReactNode[][]; empty: string }) {
-  return <div className="table-scroll">{rows.length
+export function Table({ headers, rows, empty, keepHeaders = false }: { headers: string[]; rows: ReactNode[][]; empty: string; keepHeaders?: boolean }) {
+  return <div className="table-scroll">{rows.length || keepHeaders
     ? <table><thead><tr>{headers.map((header, i) => <th key={i} scope="col">{header}</th>)}</tr></thead>
-      <tbody>{rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>)}</tbody>
+      <tbody>{rows.length
+        ? rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>)
+        : <tr><td className="table-empty" colSpan={headers.length}>{empty}</td></tr>}</tbody>
     </table>
     : <p className="empty">{empty}</p>}</div>
 }
