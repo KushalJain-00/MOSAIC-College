@@ -1,0 +1,26 @@
+# Five-repository research for MOSAIC College
+
+Fincept sets the visual and workflow direction. NautilusTrader, GS Quant, Hummingbot and LEAN supply different engineering patterns for the local simulation and research stack. The review maps repository areas and follows representative source and test paths. The five snapshots contain 20,649 tracked paths. Reviewers inventoried the trees and followed representative source, configuration and test paths at pinned public revisions.
+
+## What each project offers
+
+| Reference | Best fit for MOSAIC | Application |
+| --- | --- | --- |
+| [Fincept Terminal](fincept-terminal.md) | Coordinated, dense desktop workspace | Use a module bar and a shared instrument/replay context. Put the price chart, quote, ticket and tabbed blotter in one workspace. Give Backtesting a parameter panel and aligned results, trades and assumptions. |
+| [NautilusTrader](nautilus-trader.md) | Deterministic state and explicit event boundaries | Make submit, risk decision, eligibility, fill and ledger consequences explainable by a single order ID. Test repeats, conflicting events and replay restarts against MOSAIC's own scheduling. |
+| [GS Quant](gs-quant.md) | Typed analytical context and risk-result presentation | Attach method, model inputs, data source, units, as-of and run identity to every calculation. Show base and shocked valuations together, with uncertainty or error at the result level. |
+| [Hummingbot](hummingbot.md) | Strategy intent and order supervision as distinct responsibilities | Use a narrow, declarative strategy intent for paper execution. Build the order inspector around requested quantity, cumulative fills, residual quantity, decision and terminal state. |
+| [QuantConnect LEAN](lean.md) | Time-slice availability and plug-in simulation models | Keep the visible data boundary explicit. Publish fill, cost, liquidity and risk assumptions with each run. Use adversarial fixtures to test stale bars, next-bar execution and model changes. |
+
+## Transfer decisions
+
+1. **Build the terminal shell and one complete trading path first.** Start with the [MOSAIC terminal specification](../03-web-technology/terminal-redesign.md). Reuse the current typed session API and React routes. A user can go from an observable quote to an accepted order, next-bar fill, position and audit events within the same workspace.
+2. **Carry event proof into the UI.** Preserve SQLite as the transaction boundary, integer paise in the ledger and the existing risk checks. Use server-returned order status, actual fill records, replay timestamp and the available audit detail. Design the journal so filters and activity rows lead to the source order through a stable identifier. Show gaps when the recent snapshot has rolled over and offer the full ledger export.
+3. **Bring the same density to backtesting and model workspaces.** Lead with strategy inputs and current evaluation window. Align the strategy, benchmark and drawdown views. Make assumptions, risk model and paired hypothesis outcomes inspectable. Save run metadata together with values and keep synthetic, historical and model-based outputs identifiable.
+4. **Add capabilities only when their input contract exists.** Multi-symbol watchlist quotes need synchronized replay snapshots. Portfolio performance needs portfolio history. Screeners need a point-in-time universe. Option chains need eligible quotes. The immediate workspace can already show a dataset navigator, observed pricing and a working simulator with three seeded datasets.
+
+## Source reuse and boundaries
+
+The reviewed projects have different terms. The pinned Fincept repository describes its public edition as AGPL-3.0-or-later and identifies a separate Enterprise product. The Nautilus revision identifies LGPL-3.0-only. The pinned GS Quant, Hummingbot and LEAN repositories carry Apache-2.0 at the root. Check the license and notices for the precise path before reusing code or assets. Their upstream data, service endpoints, artwork and branding carry separate provenance. The proposed MOSAIC implementation uses project-authored React and Python with existing local contracts. [Fincept license](https://github.com/Fincept-Corporation/FinceptTerminal/blob/914134de5fd227fe66969c4591ac9ca7e461cdf4/LICENSE) · [Nautilus license](https://github.com/nautechsystems/nautilus_trader/blob/6702552d2e0653ced9581b0d86701594b165cbc0/LICENSE) · [GS Quant license](https://github.com/goldmansachs/gs-quant/blob/7b86a85c24b21db3e9209c3dc26505d629bac407/LICENSE) · [Hummingbot license](https://github.com/hummingbot/hummingbot/blob/3351adad0a09f6a57a202219d3e52fe794672421/LICENSE) · [LEAN license](https://github.com/QuantConnect/Lean/blob/f696c556828e9b3ea6695cb4ac41ff233ba5f430/LICENSE)
+
+MOSAIC remains a simulated academic system. Its execution rule makes new orders eligible from the following bar. Fincept's current-LTP paper path, Nautilus's zero-latency current-bar behavior, and LEAN's same-time exception for market orders demonstrate why the simulation clock and fill-model rules must be explicit. Historical evaluation still follows the separate data-authorization and holdout protocol. [MOSAIC execution and data contracts](../02-system-architecture/contracts.md) · [Historical protocol](../07-strategy-backtesting/historical-protocol.md)

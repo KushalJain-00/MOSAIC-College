@@ -19,3 +19,11 @@
 | DATA-02 | Adapter verified; evaluation pending | [Historical protocol](../07-strategy-backtesting/historical-protocol.md) | Accept import capability, await authorized observations |
 | WEB-01, REL-01 | Implemented and verified locally | [Browser QA](../11-testing-validation/browser-qa.md), [demo](../../artifacts/evidence/demo.json) | Accept loopback prototype |
 | AC-01, AC-02 | Delivered | [Approval](../../academic/assignment-brief/faculty-approval.md), [artifact verification](../../artifacts/academic/verification.md) | Accept methodology and rendered artifacts |
+
+## Terminal research and redesign
+
+| Task | Dependency | Acceptance |
+| --- | --- | --- |
+| REF-01 through REF-05 | Five public source snapshots and project owner screenshots | [Accepted static source reviews](../14-reference-research/README.md) with pinned source and MOSAIC decisions. |
+| Terminal shell and trading desk | Existing session, replay, order and ledger contracts | [Specified](../03-web-technology/terminal-redesign.md#first-implementation-slices). Implement and verify the chart, ticket and order trace together. |
+| Backtest and research workspaces | Terminal controls and existing recorded-run contracts | [Specified](../03-web-technology/terminal-redesign.md#applying-the-workspace-pattern-elsewhere). Verify that displayed assumptions and outputs match saved runs. |

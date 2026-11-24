@@ -31,6 +31,10 @@ python academic/paper/reproduce_execution_review.py
 
 The demo verifies replay, order idempotency, fill timing, cash and equity reconciliation, stress, the kill switch, aligned holdout returns, option pricing and tail measurements. It writes a [synthetic evidence record](artifacts/evidence/demo.json). Numerical and accounting reproductions were run by separate project reviewers. A historical OHLCV adapter and [frozen study protocol](docs/07-strategy-backtesting/historical-protocol.md) are available for a separately authorized export. The repository contains no historical market observations or historical performance findings.
 
+## Terminal direction
+
+The [five-repository review](docs/14-reference-research/README.md) records the source evidence and what applies to MOSAIC. The [terminal redesign specification](docs/03-web-technology/terminal-redesign.md) maps the supplied Fincept screens to the local data and workflows.
+
 ## Deliverables
 
 - [Research paper PDF](artifacts/academic/MOSAIC-College-Research-Paper.pdf) and [editable source](academic/paper/paper.md)
