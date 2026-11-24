@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "files": [
+          "apps/web/src/style.css"
+        ],
+        "createdAt": "2026-11-24T14:08:26.398Z",
+        "reason": "Codex decision: Geist is the established face for alternate themes. The Fincept-style Obsidian theme uses JetBrains Mono."
+      }
+    ]
+  }
+}
