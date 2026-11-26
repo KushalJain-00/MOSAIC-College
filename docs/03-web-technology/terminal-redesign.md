@@ -10,22 +10,22 @@ Proposed organization for a 1440 × 900 viewport. Panel proportions are starting
 
 ```text
 ┌─────────────────────────────────────────────────────────────────────────────────────┐
-│ MOSAIC   Overview  Markets  Trade  Risk  Backtest  Research  Data  System            │
+│ MOSAIC   Overview  Markets  Trade  Risk  Backtest  Research  Data  System           │
 ├─────────────────────────────────────────────────────────────────────────────────────┤
-│ Trade    MOS-50 · INR · Daily   Synthetic replay    30 Mar 2020   [Start] [Step] [×] │
+│ Trade    MOS-50 · INR · Daily   Synthetic replay    30 Mar 2020   [Start] [Step] [×]│
 ├────────────────────┬──────────────────────────────────────┬─────────────────────────┤
 │ Instruments        │ Price and volume                     │ Quote at replay close   │
 │ Search / open      │ Time range · candle/line · crosshair │ O/H/L/C · volume        │
 │ replay sessions    │                                      ├─────────────────────────┤
 │                    │                                      │ Simulated order         │
-│ Active instrument │      Price chart                      │ Buy / Sell · type       │
+│ Active instrument  │     Price chart                      │ Buy / Sell · type       │
 │ Recent sessions    │                                      │ Quantity · time in force│
 │                    │      Volume                          │ Buying power · reserved │
 ├────────────────────┴──────────────────────────────────────┤ [Submit order]          │
-│ Positions │ Orders │ Fills │ Events                        │ Decision / order ID     │
+│ Positions │ Orders │ Fills │ Events                       │ Decision / order ID     │
 │ Selected table                                  [Export]  │                         │
 ├───────────────────────────────────────────────────────────┴─────────────────────────┤
-│ Paused · 64/320 bars    Order gate enabled    SQLite ledger    Source · Dataset hash │
+│ Paused · 64/320 bars    Order gate enabled    SQLite ledger    Source · Dataset hash│
 └─────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
